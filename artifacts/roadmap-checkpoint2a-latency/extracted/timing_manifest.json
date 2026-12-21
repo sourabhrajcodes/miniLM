@@ -1,0 +1,12 @@
+{
+  "source_dataset": "sentence-transformers/coco-captions",
+  "dataset_revision": "bd2601822b9af9a41656d678ffbd5c80d81e276a",
+  "fresh_val_groups": 2000,
+  "fresh_val_captions": 9997,
+  "timing_seed": 1729,
+  "docs": 5000,
+  "queries": 600,
+  "docs_sha256_lf": "af78d416014397322346ac0e5f129817cd46e6276f83decf7c31f27166ffbc41",
+  "queries_sha256_lf": "98dc72b82ae45a069c4c4314432a576fd001f017056aaac3225343b9f012417a",
+  "queries_disjoint_from_docs": true
+}

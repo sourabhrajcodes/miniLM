@@ -1,0 +1,377 @@
+<meta charset=utf-8><meta name=viewport content='width=device-width, initial-scale=1'><title>MiniLM | Failure and growth report</title><style>body{max-width:850px;margin:5% auto;padding:0 4%;font:17px/1.58 'Segoe UI',sans-serif;color:#203449}h1{font-size:2.35em;letter-spacing:-.04em;line-height:1.1;border-top:7px solid #08776c;padding-top:.6em}h2,a{color:#06695e}h2{margin-top:1.7em;break-after:avoid}table{width:100%;border-collapse:collapse;font-size:90%;break-inside:avoid}th,td{padding:.5em;border-bottom:1px solid #cddddd}th{background:#19364a;color:white}tr:nth-child(even){background:#edf6f5}li{margin-bottom:.6em}@media print{body{font-size:10pt;margin:0;padding:0}p,li{break-inside:avoid}}@media(max-width:650px){table{display:block;overflow:auto}}h2{break-after:avoid}tr{break-inside:avoid} @media print{thead{display:table-header-group}table{break-inside:auto}}</style><h1 id="minilm-failure-and-growth-report">MiniLM failure and growth report</h1>
+<p><strong>Research review · 21 December 2026 · COCO caption retrieval → video search pilot</strong></p>
+<h2 id="decision">Decision</h2>
+<p>Take <strong>contrastive MiniLM with ONNX Runtime FP32</strong> into a controlled editor pilot. Keep pretrained MiniLM as the comparison. The strongest engineering result was a drop in CPU p95 from <strong>143.17 to 24.08 ms</strong> with virtually identical retrieval scores. The accuracy improvement was smaller. Three training seeds evaluated on one fresh gallery averaged <strong>+0.95 percentage points</strong>, just below the predefined +1.00 pp target. Production readiness remains open.</p>
+<p>The project recovered by changing the training approach. <strong>JEPA itself was never shown to improve retrieval.</strong> The jump from the failed three-epoch model to contrastive training was 7.87 points. Of that, 6.41 points recovered lost performance and 1.46 points improved on the original model. Only the latter measures growth over the starting point on that test.</p>
+<h2 id="project-progress">Project progress</h2>
+<p>All eight original experiments are complete. Two extensions assessed compression and corrected memory measurements. The final three milestones cover the path from a working benchmark to a usable search service.</p>
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Status</th>
+<th>Finding or open decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 · JEPA hypothesis</td>
+<td>Complete · rejected for this recipe</td>
+<td>R@1 fell from 45.79% to 39.38%</td>
+</tr>
+<tr>
+<td>02 · Contrastive learning</td>
+<td>Complete · improved</td>
+<td>R@1 reached 47.25% on the original gallery</td>
+</tr>
+<tr>
+<td>03 · Three training seeds</td>
+<td>Complete · target missed</td>
+<td>+0.954 pp against a +1.000 pp minimum</td>
+</tr>
+<tr>
+<td>04 · Qwen comparison</td>
+<td>Complete</td>
+<td>Qwen won at rank one, MiniLM at rank five</td>
+</tr>
+<tr>
+<td>05 · GPU latency</td>
+<td>Complete</td>
+<td>MiniLM used 21% of Qwen's p95 time</td>
+</tr>
+<tr>
+<td>06 · BM25 hybrid</td>
+<td>Complete · rejected</td>
+<td>Average R@5 fell 4.09 pp</td>
+</tr>
+<tr>
+<td>07 · CPU FP32</td>
+<td>Complete · target missed</td>
+<td>Fine-tuned PyTorch exceeded 100 ms p95</td>
+</tr>
+<tr>
+<td>08 · ONNX conversion</td>
+<td>Successful</td>
+<td>24.08 ms p95 with matching recall</td>
+</tr>
+<tr>
+<td>09 · INT8 quantization</td>
+<td>Complete · mixed</td>
+<td>1.33× throughput against a 1.5× goal</td>
+</tr>
+<tr>
+<td>10 · Memory measurement</td>
+<td>Corrected</td>
+<td>All four MiniLM configurations below 2 GiB</td>
+</tr>
+<tr>
+<td>11 · Search prototype</td>
+<td>Partial</td>
+<td>Seven tests passed, three skipped</td>
+</tr>
+<tr>
+<td>12 · Editor evaluation</td>
+<td>Pending</td>
+<td>No human-judged results available</td>
+</tr>
+<tr>
+<td>13 · Production rollout</td>
+<td>Pending</td>
+<td>Integration and field evidence still needed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-read-the-comparisons">How to read the comparisons</h2>
+<p>Given one caption, find another describing the same image. A query cannot retrieve itself. R@1 measures how often the first result is relevant. R@5 counts a hit anywhere in the first five. Mean reciprocal rank (MRR) gives more credit when the first relevant result appears earlier. Scores average over images so images with more captions do not dominate. Differences between percentages are in percentage points (pp).</p>
+<p>The team reconstructed 82,796 caption groups from 414,010 rows, removed six singletons and split by image into 74,511 training, 4,139 validation and 4,140 test groups. The original evaluation used 2,000 test images and 10,001 captions. The fresh evaluation used another 2,000 images and 9,997 captions. Compare each model with its own gallery's baseline. Tiny smoke runs are excluded.</p>
+<h2 id="jepa-hypothesis-and-the-failed-recovery-attempt">01 · JEPA hypothesis and the failed recovery attempt</h2>
+<table>
+<thead>
+<tr>
+<th>Original gallery</th>
+<th style="text-align: right;">R@1</th>
+<th style="text-align: right;">R@5</th>
+<th style="text-align: right;">MRR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pretrained all-MiniLM-L6-v2</td>
+<td style="text-align: right;">45.79%</td>
+<td style="text-align: right;">68.78%</td>
+<td style="text-align: right;">0.5647</td>
+</tr>
+<tr>
+<td>JEPA, matched captions, 1 epoch</td>
+<td style="text-align: right;">39.94%</td>
+<td style="text-align: right;">60.82%</td>
+<td style="text-align: right;">0.4998</td>
+</tr>
+<tr>
+<td>JEPA, mismatched control, 1 epoch</td>
+<td style="text-align: right;">42.16%</td>
+<td style="text-align: right;">65.47%</td>
+<td style="text-align: right;">0.5299</td>
+</tr>
+<tr>
+<td>JEPA, matched captions, 3 epochs</td>
+<td style="text-align: right;">39.38%</td>
+<td style="text-align: right;">60.86%</td>
+<td style="text-align: right;">0.4967</td>
+</tr>
+<tr>
+<td>JEPA, mismatched control, 3 epochs</td>
+<td style="text-align: right;">40.17%</td>
+<td style="text-align: right;">62.73%</td>
+<td style="text-align: right;">0.5092</td>
+</tr>
+<tr>
+<td><strong>Contrastive only</strong></td>
+<td style="text-align: right;"><strong>47.25%</strong></td>
+<td style="text-align: right;"><strong>69.42%</strong></td>
+<td style="text-align: right;"><strong>0.5774</strong></td>
+</tr>
+<tr>
+<td>Contrastive plus JEPA, online encoder</td>
+<td style="text-align: right;">47.25%</td>
+<td style="text-align: right;">69.44%</td>
+<td style="text-align: right;">0.5774</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What we tried.</strong> Starting from pretrained MiniLM, a predictor learned to map one caption to a slowly updated target encoder's representation of another caption. We expected two descriptions of one image to teach the model shared meaning. We also trained with deliberately unrelated pairs to test whether the pairing mattered. The table includes the later recovery experiments for comparison.</p>
+<p><strong>Failure 1 — Matching related captions did not preserve ranking.</strong> The first JEPA run trained on 40,000 images for 1,562 steps. First-place accuracy fell 5.85 pp. Increasing training to 4,686 steps cost another 0.56 pp. Top-five accuracy changed by just +0.04 pp. More training under this recipe did not repair the loss.</p>
+<p><strong>Failure 2 — The control challenged the original explanation.</strong> After three epochs, matched training trailed pretrained by 6.41 pp at rank one (paired 95% interval −7.45 to −5.39). It also trailed deliberately mismatched training by 0.79 pp, although that interval included zero. The top-five deficit against mismatched training was clearer at −1.87 pp (−2.82 to −0.92). We cannot credit the same-image pairing with a retrieval benefit.</p>
+<p><strong>Likely mechanism.</strong> Predicting a related caption's embedding can succeed without teaching the model to rank that caption above a convincing distractor. For example, two captions about different red cars may both be close to a query about a red car. Search needs the correct scene to win. The results support this explanation, but they do not isolate a single cause or establish complete embedding collapse.</p>
+<p><strong>What to improve.</strong> If the team revisits JEPA, hold the encoder, training budget and evaluation checkpoint constant. Track the gap between correct and incorrect matches during training. Stop extending a run when validation retrieval deteriorates, even if the prediction loss keeps falling.</p>
+<h2 id="contrastive-learning-and-the-recovery">02 · Contrastive learning and the recovery</h2>
+<p>The follow-up trained only the top two transformer layers for 1,000 steps at an encoder learning rate of 0.000003. Each batch paired two captions from each of 128 images. Symmetric InfoNCE trained each caption to pick its partner against 254 alternatives. The average similarity margin between the best correct result and the strongest wrong result narrowed from −0.0117 to −0.0053. Wrong matches remained competitive.</p>
+<p><strong>Evidence of recovery.</strong> Against pretrained, contrastive training gained 1.46 pp at rank one (95% interval +1.00 to +1.95) and 0.64 pp at rank five (+0.18 to +1.09). Training duration, layer freezing and the evaluated encoder also changed from the original experiment. The recovery belongs to the combined recipe.</p>
+<p><strong>What we removed.</strong> In a matched comparison, adding JEPA at weight 0.1 changed R@1 by 0.00 pp (−0.06 to +0.06) and R@5 by +0.02 pp (−0.03 to +0.07). Neither result justifies maintaining an extra predictor and moving-average target for this task.</p>
+<p><strong>Remaining weakness.</strong> Even the recovered model missed the first result on roughly 53% of this benchmark. Inspect near misses before choosing harder training examples. Two captions marked unrelated by image ID can still describe visually similar scenes, so review ambiguous pairs before teaching the model to push them apart.</p>
+<h2 id="three-seed-reproducibility">03 · Three-seed reproducibility</h2>
+<table>
+<thead>
+<tr>
+<th>Fresh gallery</th>
+<th style="text-align: right;">R@1</th>
+<th style="text-align: right;">R@5</th>
+<th style="text-align: right;">MRR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BM25 keyword search</td>
+<td style="text-align: right;">31.65%</td>
+<td style="text-align: right;">53.32%</td>
+<td style="text-align: right;">0.4204</td>
+</tr>
+<tr>
+<td>Pretrained MiniLM</td>
+<td style="text-align: right;">46.07%</td>
+<td style="text-align: right;">68.68%</td>
+<td style="text-align: right;">0.5659</td>
+</tr>
+<tr>
+<td>Contrastive seed 42</td>
+<td style="text-align: right;">47.01%</td>
+<td style="text-align: right;">69.89%</td>
+<td style="text-align: right;">0.5761</td>
+</tr>
+<tr>
+<td>Contrastive seed 123</td>
+<td style="text-align: right;">47.03%</td>
+<td style="text-align: right;">69.94%</td>
+<td style="text-align: right;">0.5760</td>
+</tr>
+<tr>
+<td>Contrastive seed 456</td>
+<td style="text-align: right;">47.04%</td>
+<td style="text-align: right;">70.01%</td>
+<td style="text-align: right;">0.5762</td>
+</tr>
+<tr>
+<td>Qwen3-Embedding-0.6B, 1,024 dimensions</td>
+<td style="text-align: right;">47.62%</td>
+<td style="text-align: right;">69.66%</td>
+<td style="text-align: right;">0.5786</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stable improvement, missed target.</strong> Every seed beat baseline on the same fresh gallery. The across-seed standard deviation was 0.015 pp. The mean gain fell 0.05 pp short of the predefined minimum. Keep that decision recorded as a failure. Seed consistency measures sensitivity to training randomness and tells us little about new customer data.</p>
+<p><strong>What changed after replication.</strong> The initial +1.46 pp gain became +0.954 pp on fresh data. The gallery and seed coverage changed together, so the results cannot tell us which caused the smaller gain. Two criteria passed. All three seeds improved, and variability stayed below 0.50 pp. The third criterion missed by 0.046 pp. Keep the recipe as a pilot candidate and reserve a new holdout for any revised training method.</p>
+<h2 id="qwen-gpu-quality-comparison">04 · Qwen GPU quality comparison</h2>
+<p>We tested whether a larger encoder justified its cost. The 22.7-million-parameter MiniLM produced 384 numbers per caption. Qwen3-Embedding-0.6B produced 1,024. We also truncated Qwen's output to 384 dimensions and normalized it again to compare equal vector widths.</p>
+<table>
+<thead>
+<tr>
+<th>Fresh gallery</th>
+<th style="text-align: right;">R@1</th>
+<th style="text-align: right;">R@5</th>
+<th style="text-align: right;">MRR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiniLM, mean of three seeds</td>
+<td style="text-align: right;">47.02%</td>
+<td style="text-align: right;">69.95%</td>
+<td style="text-align: right;">0.5761</td>
+</tr>
+<tr>
+<td>Qwen, native width</td>
+<td style="text-align: right;">47.62%</td>
+<td style="text-align: right;">69.66%</td>
+<td style="text-align: right;">0.5786</td>
+</tr>
+<tr>
+<td>Qwen, reduced width</td>
+<td style="text-align: right;">47.28%</td>
+<td style="text-align: right;">69.15%</td>
+<td style="text-align: right;">0.5743</td>
+</tr>
+</tbody>
+</table>
+<p>Qwen's native vectors gained 0.60 pp at rank one over MiniLM but lost about 0.29 pp at rank five. Reducing Qwen's width cost 0.34 pp at rank one and 0.51 pp at rank five versus native Qwen. The shorter vector reduces index storage by 62.5% at equal precision. The model still computes the full representation.</p>
+<p><strong>Decision.</strong> Keep Qwen as a quality comparison. Test whether editors value the first suggestion or typically browse five results. These small benchmark differences alone cannot decide that question.</p>
+<h2 id="gpu-latency-and-checkpoint-replay">05 · GPU latency and checkpoint replay</h2>
+<p>Before timing, the team retrained seed 42 and matched all three saved quality metrics within 0.000005. Reloading the saved encoder produced zero observed embedding difference. That check ties the speed result to the model evaluated for quality.</p>
+<p>On a T4 GPU using FP16, the benchmark used 600 distinct queries and 5,000 documents. It included tokenization, device transfers, encoding, normalization, exact CPU search, sorting and synchronization. It excluded initial loading. Batch 32 measures bulk processing, while batch one approximates an individual search.</p>
+<table>
+<thead>
+<tr>
+<th>Encoder</th>
+<th style="text-align: right;">Single query p50</th>
+<th style="text-align: right;">Single query p95</th>
+<th style="text-align: right;">Single query p99</th>
+<th style="text-align: right;">Batch 32 texts/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiniLM 384</td>
+<td style="text-align: right;">21.12 ms</td>
+<td style="text-align: right;">22.42 ms</td>
+<td style="text-align: right;">24.47 ms</td>
+<td style="text-align: right;">751.2</td>
+</tr>
+<tr>
+<td>Qwen 1,024</td>
+<td style="text-align: right;">101.21 ms</td>
+<td style="text-align: right;">106.07 ms</td>
+<td style="text-align: right;">126.32 ms</td>
+<td style="text-align: right;">292.3</td>
+</tr>
+<tr>
+<td>Qwen 384</td>
+<td style="text-align: right;">101.08 ms</td>
+<td style="text-align: right;">107.56 ms</td>
+<td style="text-align: right;">133.88 ms</td>
+<td style="text-align: right;">299.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What worked.</strong> Switching from full-width Qwen to MiniLM saved 83.65 ms at p95. Reducing Qwen's output width alone did not reduce latency. MiniLM also processed about 2.57 times as many texts per second at batch 32.</p>
+<p><strong>Still unknown.</strong> All models shared GPU memory during the run. Measure each separately before sizing a deployment. Add cold starts, simultaneous users and actual hourly pricing before estimating operating cost.</p>
+<h2 id="bm25-hybrid-evaluation">06 · BM25 hybrid evaluation</h2>
+<p>We tried to rescue exact-word matches by combining the first 100 keyword hits and first 100 semantic hits. Reciprocal rank fusion rewards results that rank highly on either list, particularly those appearing on both. The team fixed tie handling by sorting equal scores by row ID and recomputed full MRR because an earlier BM25 field only covered five ranks.</p>
+<p><strong>Where it failed.</strong> Combining keyword and dense rankings using fixed reciprocal rank fusion pushed seed 42 from 47.01% to 42.38% at rank one and from 69.89% to 65.82% at rank five. Both other seeds also lost ground. For seed 42, the candidate pool still contained a relevant result 98.44% of the time versus 99.20% for dense search. The larger top-five drop suggests that ordering deserves investigation. This gallery had already been examined. The comparison was exploratory and added latency was unmeasured. Keep dense search as the default and revisit keyword matching only for demonstrated editor needs.</p>
+<p>Across the three seeds, fusion reduced R@1 by 4.609 pp, R@5 by 4.092 pp and MRR@200 by 0.0420. The plan required at least a 0.50 pp top-five gain and allowed at most 0.20 pp top-one loss. Keyword overlap may have promoted distractors, but the experiment did not classify errors. If editors report missed names or IDs, test a dedicated exact-match route on those queries and measure the proposed 10 ms extra p95 budget.</p>
+<h2 id="cpu-fp32-benchmark">07 · CPU FP32 benchmark</h2>
+<p>The CPU test used four threads on a Kaggle Xeon, 20 warm-up batches and 1,000 measured single-query calls against 5,000 documents. It included tokenization, encoding and exact top-five search. The p95 time covers 95% of calls. Quality was measured separately on all 9,997 confirmation captions.</p>
+<table>
+<thead>
+<tr>
+<th>CPU implementation</th>
+<th style="text-align: right;">p95 ms</th>
+<th style="text-align: right;">p99 ms</th>
+<th style="text-align: right;">Queries/s</th>
+<th style="text-align: right;">Peak GiB</th>
+<th style="text-align: right;">R@1</th>
+<th style="text-align: right;">R@5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pretrained PyTorch</td>
+<td style="text-align: right;">145.06</td>
+<td style="text-align: right;">151.23</td>
+<td style="text-align: right;">10.8</td>
+<td style="text-align: right;">1.005</td>
+<td style="text-align: right;">46.08%</td>
+<td style="text-align: right;">68.70%</td>
+</tr>
+<tr>
+<td>Fine-tuned PyTorch</td>
+<td style="text-align: right;">143.17</td>
+<td style="text-align: right;">146.83</td>
+<td style="text-align: right;">10.6</td>
+<td style="text-align: right;">1.061</td>
+<td style="text-align: right;">47.00%</td>
+<td style="text-align: right;">69.88%</td>
+</tr>
+<tr>
+<td><strong>Fine-tuned ONNX FP32</strong></td>
+<td style="text-align: right;"><strong>24.08</strong></td>
+<td style="text-align: right;"><strong>30.14</strong></td>
+<td style="text-align: right;"><strong>59.3</strong></td>
+<td style="text-align: right;"><strong>0.987</strong></td>
+<td style="text-align: right;"><strong>47.00%</strong></td>
+<td style="text-align: right;"><strong>69.88%</strong></td>
+</tr>
+<tr>
+<td>Fine-tuned ONNX INT8</td>
+<td style="text-align: right;">17.98</td>
+<td style="text-align: right;">19.62</td>
+<td style="text-align: right;">78.7</td>
+<td style="text-align: right;">0.935</td>
+<td style="text-align: right;">46.81%</td>
+<td style="text-align: right;">69.11%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diagnosis.</strong> Fine-tuning moved PyTorch p95 from 145.06 to 143.17 ms. The latter still exceeded the target by 43.17 ms. Both versions were slow on this machine, so reverting to pretrained would sacrifice quality without solving the latency problem. The next experiment kept the trained weights and changed how the model ran.</p>
+<p><strong>Qwen fallback.</strong> After cancelling the full CPU index build, the team timed 1,000 queries on a 128-document index. Even with fewer documents, Qwen exceeded 500 ms p95. The model loaded and ran successfully. This smaller test cannot establish a matched CPU speed ratio. Recheck on target hardware if Qwen remains under consideration.</p>
+<h2 id="onnx-conversion">08 · ONNX conversion</h2>
+<p><strong>Runtime fix.</strong> PyTorch missed the proposed 100 ms p95 target. Exporting the fine-tuned model to ONNX FP32 reduced p95 by 83.2%. Both versions scored 0.469975 at rank one and 0.698792 at rank five before rounding. Application and network overhead remain outside this test.</p>
+<p>Throughput rose from 10.6 to 59.3 queries per second and p99 fell from 146.83 to 30.14 ms. MRR changed from 0.576039 to 0.576040. This is strong evidence for keeping full precision. Matching aggregate scores can conceal individual ranking changes, so compare the actual top-five IDs after packaging the tokenizer and model.</p>
+<h2 id="int8-quantization">09 · INT8 quantization</h2>
+<p>We tested whether lower precision could save more time and memory. The same INT8 session encoded both queries and documents, preventing a mismatch between the two sides of the search.</p>
+<p><strong>Quantization trade-off.</strong> INT8 saved another 6.10 ms at p95 but lost 0.19 pp at rank one and 0.77 pp at rank five. Throughput rose 1.33× versus the required 1.5×. Retain FP32 unless a device benchmark makes the savings worthwhile.</p>
+<p>Peak memory fell by 0.052 GiB. Rank-one loss stayed within the 0.50 pp allowance, but the larger top-five loss matters for an interface that displays five clips. Inspect FP32 hits displaced by INT8 and repeat the throughput test on the intended processor before accepting this trade-off.</p>
+<h2 id="memory-measurement-correction">10 · Memory measurement correction</h2>
+<p><strong>Measurement failure and correction.</strong> Every initial worker reported the same 2.509 GiB peak because it inherited a parent process memory record. Sampling each fresh worker's own Linux VmHWM corrected the range to 0.935–1.061 GiB. All four cleared the proposed 2 GiB ceiling. Original timing and quality measurements were retained.</p>
+<p>The original reading would have incorrectly disqualified every configuration. This correction changed the measurement method. It provides no evidence that the software itself freed memory. Preserve per-worker measurements and repeat with a larger index and concurrent requests.</p>
+<h2 id="search-prototype">11 · Search prototype</h2>
+<p>The team moved from notebook benchmarks to a service with versioned indexes. Tests covered client scope, deletion, deterministic fallback behavior, version mismatch rejection, rebuild timing, persistence after restart and updates. The recorded Windows environment lacked the API test dependencies. The three skipped cases covered CRUD and restart behavior through HTTP, identity precedence and default result count, and the optional admin token. The real ONNX model and tokenizer were also absent from the integration run.</p>
+<p><strong>Verify the actual application.</strong> The saved prototype run passed seven service tests and skipped three API tests. Exercise the real ONNX model and tokenizer through the API. Verify identity precedence, client isolation, create/update/delete, version checks, restart persistence and top-five consistency. Compare returned IDs with a frozen reference set and record end-to-end p95 on editor hardware.</p>
+<h2 id="real-world-editor-evaluation">12 · Real-world editor evaluation</h2>
+<p>COCO supplies a known image ID for each caption. An editor may accept several different clips, or reject an otherwise relevant scene because of framing or motion. A correct caption match therefore cannot establish that the retrieved footage is usable. The pilot plan exists, but there is no measured editor baseline or improvement yet.</p>
+<p><strong>Measure usefulness for editors.</strong> After written authorization, follow the planned private pilot with two editors, two eligible training project families, 500 descriptions and 50 queries. Keep records private and export anonymous aggregates only. Blind the model names and compare pretrained, fine-tuned and keyword results on the same queries. Record top-five success and time to the first usable clip. Use the pilot to refine the later 500-query study.
+<strong>Identify where search breaks.</strong> For each miss, record whether the asset was absent, poorly described, missing from the candidate pool or ranked too low. Separate exact names and IDs from visual descriptions and ambiguous requests. Improve metadata for missing descriptions. Test harder negative examples only where a plausible wrong clip outranks a correct one.</p>
+<h2 id="production-rollout">13 · Production rollout</h2>
+<p>The current result is a candidate runtime and a partially tested prototype. There are no recorded production latency, reliability or time-saving results. Before rollout, replay representative traffic on the intended hardware, including cold starts, concurrent searches, index updates and restarts. Compare against the current search workflow under the same conditions.</p>
+<p><strong>Proposed rollout.</strong> Start with a limited editor group after the integration and pilot checks pass. Version the model, tokenizer and index together. Retain the previous working combination and rehearse rollback. Pause expansion if users see out-of-scope assets, search errors increase or response times exceed the agreed budget.</p>
+<p><strong>Protect the next decision.</strong> Freeze metrics, thresholds and model versions before examining a new holdout. Separate project families across splits. Report paired uncertainty and speed alongside quality. Keep the existing replication miss in the record even if a later model passes.</p>
+<p><strong>Release decision.</strong> Proceed with integration testing. Start the pilot once written authorization is in place. Defer production rollout until API behavior, target-device latency and human judgments are documented. A caption benchmark cannot establish how much editing time the system saves.</p>
+<h2 id="long-term-goal-a-local-generative-assistant">Long-term goal · A local generative assistant</h2>
+<p><strong>My goal is to build a production-grade language model that runs locally on a GPU or CPU and aspires to the capabilities I associate with “GPT 6.3 Astra.”</strong> This is the project owner's ambition. The name expresses a target, with no independently verified specification or head-to-head result in this study.</p>
+<p><strong>What MiniLM can contribute.</strong> The encoder maps text to 384 numbers. It can retrieve relevant captions, passages or project notes for a separate language model to use as evidence. An editor could ask for sunset footage, review matching descriptions and open the referenced clips. Searching footage directly would require time-aligned transcripts, captions or a visual encoder.</p>
+<p><strong>What is missing.</strong> MiniLM does not generate answers, reason through a conversation or understand raw video on its own. The measured 24.08 ms CPU p95 covers retrieval only. A local assistant needs a generative model, a way to select and cite evidence, and independent tests for accuracy, privacy and speed.</p>
+<p><strong>Proposed experiment.</strong> Compare a local generator alone, the same generator with MiniLM retrieval, and search alone on held-out tasks. Include unanswerable questions. Have reviewers score correctness, evidence support and appropriate abstention. Track time saved against the current workflow.</p>
+<p><strong>Production criteria.</strong> Run CPU-only and GPU tests separately on named devices. Record peak RAM and VRAM, time to first token, tokens per second, p95 end-to-end latency, concurrent load and offline behavior. Set acceptance thresholds before testing. Verify data isolation, failure recovery and rollback before rollout. No generative performance or capability parity has been established.</p>
+<h2 id="evidence-index">Evidence index</h2>
+<p>This review uses saved experiment reports and test records. No models were retrained. Links open the local source files.</p>
+<ul>
+<li><a href="../artifacts/one-epoch-run/extracted/summary.md">one-epoch-run</a></li>
+<li><a href="../artifacts/text-jepa-mini-results/extracted/summary.md">text-jepa-mini-results</a></li>
+<li><a href="../artifacts/text-jepa-followup-results/extracted/summary.md">text-jepa-followup-results</a></li>
+<li><a href="../artifacts/roadmap-checkpoint1/extracted/summary.md">roadmap-checkpoint1</a></li>
+<li><a href="../artifacts/roadmap-checkpoint2a-latency/extracted/summary.md">roadmap-checkpoint2a-latency</a></li>
+<li><a href="../artifacts/roadmap-checkpoint2b-hybrid/extracted/summary.md">roadmap-checkpoint2b-hybrid</a></li>
+<li><a href="../artifacts/checkpoint3-cpu-fallback/extracted/summary.md">checkpoint3-cpu-fallback</a></li>
+<li><a href="../search-prototype/TEST_RESULTS.md">Prototype tests</a></li>
+<li><a href="../retrieval-sprint/DOMAIN_PILOT_PLAYBOOK.md">Pilot playbook</a></li>
+</ul>
+
+

@@ -1,0 +1,16 @@
+{
+  "r@1": 0.3165,
+  "r@5": 0.5331666666666668,
+  "mrr": 0.4204257174447461,
+  "mrr@200": 0.4202828280914408,
+  "pool_hit@100": 0.8967333333333334,
+  "pool_hit@200": 0.9403166666666667,
+  "n_images": 2000,
+  "n_queries": 9997,
+  "tokenizer": "lowercase regex [a-z0-9]+",
+  "k1": 1.5,
+  "b": 0.75,
+  "ranking": "full stable argsort; descending score, ascending caption row ID tie-break",
+  "elapsed_seconds": 20.372234106063843,
+  "total_script_seconds": 23.066197395324707
+}

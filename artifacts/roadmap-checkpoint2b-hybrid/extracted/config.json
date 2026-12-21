@@ -1,0 +1,188 @@
+{
+  "experiment": "fixed_equal_weight_rrf_bm25_top100_dense_top100_fresh_coco_confirmation",
+  "profile": "descriptive_hybrid_shortlist_eval",
+  "descriptive_only": true,
+  "new_confirmatory_test": false,
+  "fusion_or_threshold_tuned_on_confirmation": false,
+  "new_variants_trained": false,
+  "dataset_name": "sentence-transformers/coco-captions",
+  "dataset_config": "pair",
+  "dataset_split": "train",
+  "dataset_revision": "bd2601822b9af9a41656d678ffbd5c80d81e276a",
+  "split_seed": 42,
+  "train_groups": 40000,
+  "train_select_seed": 43,
+  "old_val_groups": 512,
+  "old_val_seed": 44,
+  "old_test_groups": 2000,
+  "old_test_seed": 45,
+  "val_images": 2000,
+  "test_images": 2000,
+  "fresh_val_seed": 707,
+  "fresh_test_seed": 808,
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "batch_groups": 128,
+  "total_steps": 1000,
+  "top_layers": 2,
+  "encoder_lr": 3e-06,
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.1,
+  "grad_clip": 1.0,
+  "tau": 0.05,
+  "max_length": 64,
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "minilm_eval_batch_size": 128,
+  "qwen_name": "Qwen/Qwen3-Embedding-0.6B",
+  "qwen_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "qwen_batch_size": 32,
+  "qwen_max_length": 64,
+  "qwen_embedding_dim": 1024,
+  "qwen_pooling": "last non-padding token",
+  "qwen_padding_side": "left",
+  "qwen_instruction": null,
+  "qwen_dtype": "float16",
+  "bm25_token_regex": "[a-z0-9]+",
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "bm25_top_k": 100,
+  "dense_top_k": 100,
+  "candidate_report_depth": 200,
+  "dense_score": "exact cosine: FP32 dot product of L2-normalized embeddings",
+  "dense_tie_break": "stable descending cosine, ascending integer caption row ID",
+  "bm25_tie_break": "descending BM25 score, ascending integer caption row ID",
+  "rrf_k": 60,
+  "rrf_equal_weights": true,
+  "rrf_tie_break": "ascending integer caption row ID",
+  "rrf_self_mask": "query's caption row ID excluded before top-100 selection in each arm",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 1729,
+  "bootstrap_ci": [
+    2.5,
+    97.5
+  ],
+  "bootstrap_unit": "image group (paired)",
+  "gate_r5_gain_pp_min": 0.5,
+  "gate_r5_ci_low_pp_strictly_gt": 0.0,
+  "gate_r1_degradation_pp_max": 0.2,
+  "gate_mrr200_loss_max": 0.002,
+  "gate_latency_extra_p95_ms_max": 10.0,
+  "latency_gate_assessed_here": false,
+  "replay_r1_tolerance": 5e-06,
+  "saved_metrics_source": "artifacts/roadmap-checkpoint1/extracted/metrics.json",
+  "data": {
+    "caption_cycles_found": 82796,
+    "eligible_groups": 82790,
+    "cycle_length_distribution": {
+      "1": 6,
+      "2": 7,
+      "3": 8,
+      "4": 92,
+      "5": 82500,
+      "6": 183
+    },
+    "splits": {
+      "train": 74511,
+      "val": 4139,
+      "test": 4140
+    },
+    "selected_train_groups": 40000,
+    "old_val_groups_excluded": 512,
+    "old_test_groups_excluded": 2000,
+    "fresh_val_groups": 2000,
+    "fresh_test_groups": 2000,
+    "fresh_val_captions": 9997,
+    "fresh_test_captions": 9997,
+    "fresh_test_group_size_histogram": {
+      "2": 1,
+      "3": 1,
+      "4": 2,
+      "5": 1992,
+      "6": 4
+    },
+    "checksums_sha256": {
+      "selected_train_groups_lt_i8": "b414a6e4e5ed1a353e23f408d89d5537e446b47c7c4531ea21fcfdcce35b00db",
+      "fresh_val_groups_lt_i8": "2f1a8131f0fa9e73df318ba5b252a6743e3cb15c0601007eb1999b080a1c460d",
+      "fresh_test_groups_lt_i8": "9c404ed31c0c102fcfa01f7338c93ce613904da54719203a2b1ad8d094b5f636",
+      "fresh_test_texts_utf8_lf": "76ad63e83012c6c0f092a0f2947657139cc6919c5c781fcf08a41d53c310a0a6",
+      "fresh_test_labels_lt_i8": "1a50214227cc6c566db96d29014f1c7c9d4f7f051efdb1b182f2ce796afa9380"
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "datasets": "4.8.5",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "gpu": "Tesla T4",
+    "is_tesla_t4": true,
+    "cuda": "13.0",
+    "vram_gb": 15.64
+  },
+  "gate_definition": {
+    "source": "retrieval-sprint/kit/README.md lines 36-38 and pre-frozen shortlist gates; never tuned on confirmation",
+    "descriptive_only": true,
+    "r5_gain_pp_min": 0.5,
+    "r5_ci_low_pp_strictly_gt": 0.0,
+    "r1_degradation_pp_max": 0.2,
+    "mrr200_loss_max": 0.002,
+    "latency_extra_p95_ms_max": 10.0,
+    "quality_criteria": [
+      "R@5 point gain >= 0.50 pp (hybrid minus dense parent)",
+      "paired 95% bootstrap lower bound for the R@5 gain > 0",
+      "R@1 point degradation <= 0.20 pp, i.e. hybrid R@1 minus dense R@1 >= -0.20 pp",
+      "MRR@200 point loss <= 0.002, i.e. hybrid MRR@200 minus dense parent MRR@200 >= -0.002"
+    ],
+    "sign_convention": "delta = hybrid - dense parent. Positive R@5 is a gain; R@1 degradation and MRR@200 loss are the negatives of their deltas.",
+    "latency_criterion_assessed_here": false,
+    "latency_note": "The full shortlist gate includes at most 10 ms extra p95 within the total budget. Latency is not measured in this notebook, so no full shortlist gate pass is declared.",
+    "minilm_gate_statistic": "seed-averaged paired per-image delta over seeds 42,123,456 (average the three paired deltas per image first)",
+    "qwen_gate_statistic": "paired hybrid-minus-dense delta for Qwen3-Embedding-0.6B native 1024-d"
+  },
+  "saved_checkpoint1_reference": {
+    "source": "artifacts/roadmap-checkpoint1/extracted/metrics.json",
+    "gallery": {
+      "fresh_test_groups": 2000,
+      "fresh_test_captions": 9997
+    },
+    "baseline_test": {
+      "r@1": 0.4606916666666667,
+      "r@5": 0.686775,
+      "mrr": 0.5659410915096571
+    },
+    "seed_test": {
+      "42": {
+        "r@1": 0.4700749999999999,
+        "r@5": 0.6988916666666668,
+        "mrr": 0.5760762610970517
+      },
+      "123": {
+        "r@1": 0.470275,
+        "r@5": 0.6994083333333333,
+        "mrr": 0.5760392692551759
+      },
+      "456": {
+        "r@1": 0.4703583333333333,
+        "r@5": 0.7000916666666667,
+        "mrr": 0.5762384107822819
+      }
+    },
+    "qwen_native_1024d": {
+      "r@1": 0.47619166666666674,
+      "r@5": 0.6966083333333334,
+      "mrr": 0.5786031167651934
+    },
+    "bm25_legacy_reference_only": {
+      "r@1": 0.3165,
+      "r@5": 0.5333666666666668,
+      "mrr_top5_truncated": 0.3958870833333333,
+      "note": "Legacy helper used argpartition top-5 ties without a full ranking and stored reciprocal rank over top-5 only under 'mrr'. Not used as a hybrid replay target."
+    }
+  }
+}

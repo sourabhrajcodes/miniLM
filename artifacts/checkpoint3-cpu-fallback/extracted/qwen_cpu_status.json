@@ -1,0 +1,8 @@
+{
+  "status": "completed_via_separate_small_index_batch1_probe",
+  "initial_full_index_attempt": "cancelled; not memory-related",
+  "probe_file": "qwen_cpu_batch1_probe.json",
+  "p95_ms": 556.884552950001,
+  "measured_calls": 1000,
+  "notes": "batch-one only, small 128-document real index; not directly comparable to the 5,000-doc MiniLM table. Load/index build excluded from query latency; exact top-5 search over 128 docs included."
+}

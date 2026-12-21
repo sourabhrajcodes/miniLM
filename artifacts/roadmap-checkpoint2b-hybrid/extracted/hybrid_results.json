@@ -1,0 +1,496 @@
+{
+  "status": "descriptive_hybrid_shortlist_eval",
+  "descriptive_only": true,
+  "new_confirmatory_test": false,
+  "experiment": "fixed_equal_weight_rrf_bm25_top100_dense_top100_fresh_coco_confirmation",
+  "data": {
+    "n_image_groups": 2000,
+    "n_queries": 9997,
+    "checksums_sha256": {
+      "selected_train_groups_lt_i8": "b414a6e4e5ed1a353e23f408d89d5537e446b47c7c4531ea21fcfdcce35b00db",
+      "fresh_val_groups_lt_i8": "2f1a8131f0fa9e73df318ba5b252a6743e3cb15c0601007eb1999b080a1c460d",
+      "fresh_test_groups_lt_i8": "9c404ed31c0c102fcfa01f7338c93ce613904da54719203a2b1ad8d094b5f636",
+      "fresh_test_texts_utf8_lf": "76ad63e83012c6c0f092a0f2947657139cc6919c5c781fcf08a41d53c310a0a6",
+      "fresh_test_labels_lt_i8": "1a50214227cc6c566db96d29014f1c7c9d4f7f051efdb1b182f2ce796afa9380"
+    }
+  },
+  "system_metrics": {
+    "bm25": {
+      "r@1": 0.3165,
+      "r@5": 0.5331666666666668,
+      "mrr_full": 0.4204257174447461,
+      "mrr@200": 0.4202828280914408,
+      "candidate_pool_hit_rate": 0.9403166666666667,
+      "ranked_pool_hit@100": 0.8967333333333334,
+      "pool_size_mean": 200.0
+    },
+    "minilm_pretrained": {
+      "r@1": 0.4606916666666667,
+      "r@5": 0.686775,
+      "mrr_full": 0.5659410903280817,
+      "mrr@200": 0.565918818443018,
+      "candidate_pool_hit_rate": 0.9913,
+      "ranked_pool_hit@100": 0.9790166666666666,
+      "pool_size_mean": 200.0
+    },
+    "rrf_minilm_pretrained": {
+      "r@1": 0.41347500000000004,
+      "r@5": 0.6459916666666666,
+      "mrr_full": 0.5236788838036105,
+      "mrr@200": 0.5236788838036105,
+      "candidate_pool_hit_rate": 0.9838166666666667,
+      "ranked_pool_hit@100": 0.9708166666666667,
+      "pool_size_mean": 162.67584166666668
+    },
+    "minilm_seed42": {
+      "r@1": 0.4700749999999999,
+      "r@5": 0.6988916666666668,
+      "mrr_full": 0.5760762599410316,
+      "mrr@200": 0.5760563522304752,
+      "candidate_pool_hit_rate": 0.992,
+      "ranked_pool_hit@100": 0.9792000000000001,
+      "pool_size_mean": 200.0
+    },
+    "rrf_minilm_seed42": {
+      "r@1": 0.42377499999999996,
+      "r@5": 0.6582083333333333,
+      "mrr_full": 0.5337827769812459,
+      "mrr@200": 0.5337827769812459,
+      "candidate_pool_hit_rate": 0.9844,
+      "ranked_pool_hit@100": 0.9719166666666668,
+      "pool_size_mean": 164.05215833333332
+    },
+    "minilm_seed123": {
+      "r@1": 0.470275,
+      "r@5": 0.6994083333333333,
+      "mrr_full": 0.5760392680835194,
+      "mrr@200": 0.5760193800446225,
+      "candidate_pool_hit_rate": 0.992,
+      "ranked_pool_hit@100": 0.9795750000000001,
+      "pool_size_mean": 200.0
+    },
+    "rrf_minilm_seed123": {
+      "r@1": 0.42457500000000004,
+      "r@5": 0.6585083333333335,
+      "mrr_full": 0.5344810336838339,
+      "mrr@200": 0.5344810336838339,
+      "candidate_pool_hit_rate": 0.9847,
+      "ranked_pool_hit@100": 0.9713166666666666,
+      "pool_size_mean": 164.09711666666666
+    },
+    "minilm_seed456": {
+      "r@1": 0.4703583333333333,
+      "r@5": 0.7000916666666667,
+      "mrr_full": 0.5762384096203046,
+      "mrr@200": 0.5762180039466144,
+      "candidate_pool_hit_rate": 0.9919000000000001,
+      "ranked_pool_hit@100": 0.9792750000000001,
+      "pool_size_mean": 200.0
+    },
+    "rrf_minilm_seed456": {
+      "r@1": 0.424075,
+      "r@5": 0.6589083333333333,
+      "mrr_full": 0.5340586950208677,
+      "mrr@200": 0.5340586950208677,
+      "candidate_pool_hit_rate": 0.9847,
+      "ranked_pool_hit@100": 0.9717166666666667,
+      "pool_size_mean": 164.02976666666666
+    },
+    "qwen_native_1024d": {
+      "r@1": 0.47619166666666674,
+      "r@5": 0.6966083333333334,
+      "mrr_full": 0.578603115669228,
+      "mrr@200": 0.5785784053763832,
+      "candidate_pool_hit_rate": 0.9911,
+      "ranked_pool_hit@100": 0.9782000000000001,
+      "pool_size_mean": 200.0
+    },
+    "rrf_qwen_native_1024d": {
+      "r@1": 0.422575,
+      "r@5": 0.6535250000000001,
+      "mrr_full": 0.5314592665166709,
+      "mrr@200": 0.5314592665166709,
+      "candidate_pool_hit_rate": 0.9848000000000001,
+      "ranked_pool_hit@100": 0.9700166666666666,
+      "pool_size_mean": 163.940375
+    }
+  },
+  "bootstrap": {
+    "unit": "image group (paired)",
+    "resamples": 10000,
+    "seed": 1729,
+    "ci_percentiles": [
+      2.5,
+      97.5
+    ],
+    "method": "paired image-group resampling with one shared integer index matrix; numpy.percentile default linear interpolation",
+    "index_matrix_shape": [
+      10000,
+      2000
+    ],
+    "index_matrix_dtype": "int32"
+  },
+  "gate_definition": {
+    "source": "retrieval-sprint/kit/README.md lines 36-38 and pre-frozen shortlist gates; never tuned on confirmation",
+    "descriptive_only": true,
+    "r5_gain_pp_min": 0.5,
+    "r5_ci_low_pp_strictly_gt": 0.0,
+    "r1_degradation_pp_max": 0.2,
+    "mrr200_loss_max": 0.002,
+    "latency_extra_p95_ms_max": 10.0,
+    "quality_criteria": [
+      "R@5 point gain >= 0.50 pp (hybrid minus dense parent)",
+      "paired 95% bootstrap lower bound for the R@5 gain > 0",
+      "R@1 point degradation <= 0.20 pp, i.e. hybrid R@1 minus dense R@1 >= -0.20 pp",
+      "MRR@200 point loss <= 0.002, i.e. hybrid MRR@200 minus dense parent MRR@200 >= -0.002"
+    ],
+    "sign_convention": "delta = hybrid - dense parent. Positive R@5 is a gain; R@1 degradation and MRR@200 loss are the negatives of their deltas.",
+    "latency_criterion_assessed_here": false,
+    "latency_note": "The full shortlist gate includes at most 10 ms extra p95 within the total budget. Latency is not measured in this notebook, so no full shortlist gate pass is declared.",
+    "minilm_gate_statistic": "seed-averaged paired per-image delta over seeds 42,123,456 (average the three paired deltas per image first)",
+    "qwen_gate_statistic": "paired hybrid-minus-dense delta for Qwen3-Embedding-0.6B native 1024-d"
+  },
+  "comparisons": {
+    "minilm_seed42": {
+      "key": "minilm_seed42",
+      "label": "MiniLM seed 42",
+      "scope": "per_seed_diagnostic",
+      "family": "minilm",
+      "hybrid": "rrf_minilm_seed42",
+      "dense_parent": "minilm_seed42",
+      "delta": {
+        "r@1": {
+          "hybrid_minus_dense": -0.046299999999999994,
+          "ci_low": -0.05466666666666666,
+          "ci_high": -0.03799916666666668,
+          "n_groups": 2000
+        },
+        "r@5": {
+          "hybrid_minus_dense": -0.04068333333333333,
+          "ci_low": -0.048633333333333334,
+          "ci_high": -0.03261666666666667,
+          "n_groups": 2000
+        },
+        "mrr@200": {
+          "hybrid_minus_dense": -0.0422735752492294,
+          "ci_low": -0.048447889278683515,
+          "ci_high": -0.03616041194987613,
+          "n_groups": 2000
+        }
+      },
+      "gate": {
+        "sign_convention": "delta = hybrid - dense parent; positive R@5 is a gain, negative R@1 is a loss, positive MRR@200 loss is a degradation",
+        "observed": {
+          "r5_gain_pp": -4.0683333333333325,
+          "r5_ci_low_pp": -4.863333333333333,
+          "r1_change_pp": -4.629999999999999,
+          "r1_degradation_pp": 4.629999999999999,
+          "mrr200_change": -0.0422735752492294,
+          "mrr200_loss": 0.0422735752492294
+        },
+        "criteria": {
+          "r5_point_gain_at_least_0_50pp": false,
+          "r5_paired_ci_low_above_zero": false,
+          "r1_point_degradation_at_most_0_20pp": false,
+          "mrr200_point_loss_at_most_0_002": false
+        },
+        "quality_gate_pass": false,
+        "latency_criterion_assessed": false
+      }
+    },
+    "minilm_seed123": {
+      "key": "minilm_seed123",
+      "label": "MiniLM seed 123",
+      "scope": "per_seed_diagnostic",
+      "family": "minilm",
+      "hybrid": "rrf_minilm_seed123",
+      "dense_parent": "minilm_seed123",
+      "delta": {
+        "r@1": {
+          "hybrid_minus_dense": -0.0457,
+          "ci_low": -0.05413333333333333,
+          "ci_high": -0.0375,
+          "n_groups": 2000
+        },
+        "r@5": {
+          "hybrid_minus_dense": -0.040900000000000006,
+          "ci_low": -0.048933333333333336,
+          "ci_high": -0.03283250000000001,
+          "n_groups": 2000
+        },
+        "mrr@200": {
+          "hybrid_minus_dense": -0.04153834636078849,
+          "ci_low": -0.04771198645278965,
+          "ci_high": -0.035477981091336055,
+          "n_groups": 2000
+        }
+      },
+      "gate": {
+        "sign_convention": "delta = hybrid - dense parent; positive R@5 is a gain, negative R@1 is a loss, positive MRR@200 loss is a degradation",
+        "observed": {
+          "r5_gain_pp": -4.090000000000001,
+          "r5_ci_low_pp": -4.8933333333333335,
+          "r1_change_pp": -4.569999999999999,
+          "r1_degradation_pp": 4.569999999999999,
+          "mrr200_change": -0.04153834636078849,
+          "mrr200_loss": 0.04153834636078849
+        },
+        "criteria": {
+          "r5_point_gain_at_least_0_50pp": false,
+          "r5_paired_ci_low_above_zero": false,
+          "r1_point_degradation_at_most_0_20pp": false,
+          "mrr200_point_loss_at_most_0_002": false
+        },
+        "quality_gate_pass": false,
+        "latency_criterion_assessed": false
+      }
+    },
+    "minilm_seed456": {
+      "key": "minilm_seed456",
+      "label": "MiniLM seed 456",
+      "scope": "per_seed_diagnostic",
+      "family": "minilm",
+      "hybrid": "rrf_minilm_seed456",
+      "dense_parent": "minilm_seed456",
+      "delta": {
+        "r@1": {
+          "hybrid_minus_dense": -0.04628333333333333,
+          "ci_low": -0.054633749999999995,
+          "ci_high": -0.03793291666666668,
+          "n_groups": 2000
+        },
+        "r@5": {
+          "hybrid_minus_dense": -0.041183333333333336,
+          "ci_low": -0.049217083333333335,
+          "ci_high": -0.03303333333333333,
+          "n_groups": 2000
+        },
+        "mrr@200": {
+          "hybrid_minus_dense": -0.0421593089257469,
+          "ci_low": -0.04829562880317174,
+          "ci_high": -0.03594932236381581,
+          "n_groups": 2000
+        }
+      },
+      "gate": {
+        "sign_convention": "delta = hybrid - dense parent; positive R@5 is a gain, negative R@1 is a loss, positive MRR@200 loss is a degradation",
+        "observed": {
+          "r5_gain_pp": -4.118333333333333,
+          "r5_ci_low_pp": -4.921708333333333,
+          "r1_change_pp": -4.628333333333333,
+          "r1_degradation_pp": 4.628333333333333,
+          "mrr200_change": -0.0421593089257469,
+          "mrr200_loss": 0.0421593089257469
+        },
+        "criteria": {
+          "r5_point_gain_at_least_0_50pp": false,
+          "r5_paired_ci_low_above_zero": false,
+          "r1_point_degradation_at_most_0_20pp": false,
+          "mrr200_point_loss_at_most_0_002": false
+        },
+        "quality_gate_pass": false,
+        "latency_criterion_assessed": false
+      }
+    },
+    "minilm_seed_average": {
+      "key": "minilm_seed_average",
+      "label": "MiniLM seed average (42/123/456)",
+      "scope": "primary_family_gate",
+      "family": "minilm",
+      "hybrid": "minilm_seed_average_hybrid",
+      "dense_parent": "minilm_seed_average_dense",
+      "constituent_hybrids": [
+        "rrf_minilm_seed42",
+        "rrf_minilm_seed123",
+        "rrf_minilm_seed456"
+      ],
+      "constituent_dense_parents": [
+        "minilm_seed42",
+        "minilm_seed123",
+        "minilm_seed456"
+      ],
+      "delta_definition": "mean over seeds 42,123,456 of the per-image hybrid-minus-dense delta; the seed-averaged per-image delta is then bootstrapped",
+      "delta": {
+        "r@1": {
+          "hybrid_minus_dense": -0.04609444444444445,
+          "ci_low": -0.05443388888888888,
+          "ci_high": -0.0378,
+          "n_groups": 2000
+        },
+        "r@5": {
+          "hybrid_minus_dense": -0.04092222222222222,
+          "ci_low": -0.04880569444444445,
+          "ci_high": -0.0328663888888889,
+          "n_groups": 2000
+        },
+        "mrr@200": {
+          "hybrid_minus_dense": -0.04199041017858826,
+          "ci_low": -0.04810265242549524,
+          "ci_high": -0.03592302365719363,
+          "n_groups": 2000
+        }
+      },
+      "gate": {
+        "sign_convention": "delta = hybrid - dense parent; positive R@5 is a gain, negative R@1 is a loss, positive MRR@200 loss is a degradation",
+        "observed": {
+          "r5_gain_pp": -4.092222222222222,
+          "r5_ci_low_pp": -4.880569444444445,
+          "r1_change_pp": -4.609444444444446,
+          "r1_degradation_pp": 4.609444444444446,
+          "mrr200_change": -0.04199041017858826,
+          "mrr200_loss": 0.04199041017858826
+        },
+        "criteria": {
+          "r5_point_gain_at_least_0_50pp": false,
+          "r5_paired_ci_low_above_zero": false,
+          "r1_point_degradation_at_most_0_20pp": false,
+          "mrr200_point_loss_at_most_0_002": false
+        },
+        "quality_gate_pass": false,
+        "latency_criterion_assessed": false
+      }
+    },
+    "qwen_native_1024d": {
+      "key": "qwen_native_1024d",
+      "label": "Qwen3-Embedding-0.6B native 1024-d",
+      "scope": "primary_family_gate",
+      "family": "qwen_native_1024d",
+      "hybrid": "rrf_qwen_native_1024d",
+      "dense_parent": "qwen_native_1024d",
+      "delta": {
+        "r@1": {
+          "hybrid_minus_dense": -0.05361666666666667,
+          "ci_low": -0.06196666666666667,
+          "ci_high": -0.045200000000000004,
+          "n_groups": 2000
+        },
+        "r@5": {
+          "hybrid_minus_dense": -0.04308333333333333,
+          "ci_low": -0.0509,
+          "ci_high": -0.03528333333333333,
+          "n_groups": 2000
+        },
+        "mrr@200": {
+          "hybrid_minus_dense": -0.047119138859712494,
+          "ci_low": -0.05334114771973309,
+          "ci_high": -0.04104231980477095,
+          "n_groups": 2000
+        }
+      },
+      "gate": {
+        "sign_convention": "delta = hybrid - dense parent; positive R@5 is a gain, negative R@1 is a loss, positive MRR@200 loss is a degradation",
+        "observed": {
+          "r5_gain_pp": -4.308333333333333,
+          "r5_ci_low_pp": -5.09,
+          "r1_change_pp": -5.361666666666666,
+          "r1_degradation_pp": 5.361666666666666,
+          "mrr200_change": -0.047119138859712494,
+          "mrr200_loss": 0.047119138859712494
+        },
+        "criteria": {
+          "r5_point_gain_at_least_0_50pp": false,
+          "r5_paired_ci_low_above_zero": false,
+          "r1_point_degradation_at_most_0_20pp": false,
+          "mrr200_point_loss_at_most_0_002": false
+        },
+        "quality_gate_pass": false,
+        "latency_criterion_assessed": false
+      }
+    },
+    "minilm_pretrained_reference": {
+      "key": "minilm_pretrained_reference",
+      "label": "MiniLM pretrained (reference)",
+      "scope": "reference_only",
+      "family": "minilm_pretrained",
+      "hybrid": "rrf_minilm_pretrained",
+      "dense_parent": "minilm_pretrained",
+      "delta": {
+        "r@1": {
+          "hybrid_minus_dense": -0.04721666666666667,
+          "ci_low": -0.05565083333333333,
+          "ci_high": -0.038816666666666666,
+          "n_groups": 2000
+        },
+        "r@5": {
+          "hybrid_minus_dense": -0.04078333333333333,
+          "ci_low": -0.048883333333333334,
+          "ci_high": -0.03269958333333334,
+          "n_groups": 2000
+        },
+        "mrr@200": {
+          "hybrid_minus_dense": -0.04223993463940763,
+          "ci_low": -0.04847177894206402,
+          "ci_high": -0.03612340156016114,
+          "n_groups": 2000
+        }
+      },
+      "gate": {
+        "sign_convention": "delta = hybrid - dense parent; positive R@5 is a gain, negative R@1 is a loss, positive MRR@200 loss is a degradation",
+        "observed": {
+          "r5_gain_pp": -4.078333333333333,
+          "r5_ci_low_pp": -4.888333333333334,
+          "r1_change_pp": -4.721666666666667,
+          "r1_degradation_pp": 4.721666666666667,
+          "mrr200_change": -0.04223993463940763,
+          "mrr200_loss": 0.04223993463940763
+        },
+        "criteria": {
+          "r5_point_gain_at_least_0_50pp": false,
+          "r5_paired_ci_low_above_zero": false,
+          "r1_point_degradation_at_most_0_20pp": false,
+          "mrr200_point_loss_at_most_0_002": false
+        },
+        "quality_gate_pass": false,
+        "latency_criterion_assessed": false
+      }
+    }
+  },
+  "family_gates": {
+    "minilm": {
+      "comparison_key": "minilm_seed_average",
+      "scope": "primary_family_gate",
+      "definition": "average the three paired per-image deltas for seeds 42,123,456 first, then bootstrap and apply the pre-frozen quality thresholds",
+      "quality_gate_pass": false,
+      "latency_criterion_assessed": false,
+      "full_shortlist_gate_pass": null
+    },
+    "qwen_native_1024d": {
+      "comparison_key": "qwen_native_1024d",
+      "scope": "primary_family_gate",
+      "definition": "paired hybrid-minus-dense delta for Qwen3-Embedding-0.6B native 1024-d; bootstrap and apply the pre-frozen quality thresholds",
+      "quality_gate_pass": false,
+      "latency_criterion_assessed": false,
+      "full_shortlist_gate_pass": null
+    }
+  },
+  "primary_family_gate_keys": [
+    "minilm_seed_average",
+    "qwen_native_1024d"
+  ],
+  "latency_gate": {
+    "assessed": false,
+    "criterion": "extra p95 latency <= 10 ms within the total budget",
+    "reason": "quality-only COCO evaluation; latency is not measured in this notebook"
+  },
+  "full_shortlist_gate_pass": null,
+  "full_shortlist_gate_status": "not_assessed_latency_missing",
+  "full_shortlist_gate_note": "No full shortlist gate pass is declared: the pre-frozen latency criterion is not assessed here. quality_gate_pass covers only the three pre-frozen quality criteria.",
+  "notes": [
+    "Descriptive only: the fresh confirmation gallery was already examined in checkpoint 1; this is a fixed shortlist experiment, not a new confirmatory test.",
+    "Primary MiniLM gate statistic: seed-averaged paired per-image delta over seeds 42,123,456 (average the three paired deltas per image first). Per-seed rows are diagnostics. Qwen is gated separately.",
+    "Latency is not measured in this notebook. quality_gate_pass covers only the three pre-frozen quality criteria; no full shortlist gate pass is declared.",
+    "BM25 is recomputed with deterministic descending-score, ascending-row-ID ties. The legacy BM25 helper's top-5-truncated MRR and its argpartition cutoff tie behavior are not used as a replay target, so legacy and current BM25 scalar values are not identical.",
+    "RRF is the retrieval-sprint/kit/rrf.py reference logic applied to integer caption row-ID lists with equal weights and k=60; ties are broken by ascending row ID.",
+    "Only the three frozen MiniLM seeds are replayed; Qwen is loaded once and embedded symmetrically without instruction. No new model or fusion constant is trained or selected here."
+  ],
+  "artifacts": [
+    "config.json",
+    "metrics.json",
+    "hybrid_results.json",
+    "summary.md",
+    "per_group_metrics.csv",
+    "per_query_metrics.npz",
+    "shortlist_comparison.png",
+    "text-jepa-hybrid-eval-results.zip"
+  ]
+}

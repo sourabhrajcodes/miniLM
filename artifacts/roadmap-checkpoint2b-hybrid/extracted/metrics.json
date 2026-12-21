@@ -1,0 +1,452 @@
+{
+  "status": "descriptive_hybrid_shortlist_eval",
+  "descriptive_only": true,
+  "gallery_status": "fresh confirmation gallery from checkpoint 1; already examined before this hybrid run",
+  "n_image_groups": 2000,
+  "n_queries": 9997,
+  "metric_definitions": {
+    "r@1": "macro over image groups of the per-query indicator that the first ranked caption is a different caption of the same image; dense/BM25 rank all 9,996 non-self rows, hybrid ranks its fused union (at most 200 candidates)",
+    "r@5": "macro over image groups of whether any of the first five ranked captions is a different caption of the same image; dense/BM25 rank all non-self rows, hybrid ranks its fused union",
+    "mrr_full": "macro over image groups of reciprocal rank of the first relevant caption in the system's full ranking; for hybrid this equals MRR@200 because the union has at most 200 candidates",
+    "mrr@200": "reciprocal rank if the first relevant caption is at rank <= 200 else 0, macro over image groups; hybrid scores 0 if no positive is in the fused union; the dense parent uses its top-200 truncated ranking",
+    "candidate_pool_hit_rate": "macro over image groups of the per-query indicator that at least one relevant caption is in the candidate pool: fused union for hybrid, top-200 of the system for dense or BM25",
+    "ranked_pool_hit@100": "same hit indicator within the first 100 positions of the system's own ranking (for dense/BM25 this is top-100 recall; for hybrid it is the top-100 prefix of the fused ranking, not the whole candidate union)",
+    "pool_size_mean": "macro mean of candidate-pool size: 200 for dense/BM25, fused-union length for hybrid"
+  },
+  "reproduction": {
+    "r1_tolerance_absolute": 5e-06,
+    "hard_requirement": "All three contrastive seeds must reproduce saved fresh confirmation R@1 within 5e-6 before hybrid results are used.",
+    "seed_replays": {
+      "42": {
+        "saved_r1": 0.4700749999999999,
+        "observed_r1": 0.4700749999999999,
+        "abs_delta_r1": 0.0,
+        "within_5e-6": true,
+        "saved_r5": 0.6988916666666668,
+        "observed_r5": 0.6988916666666668,
+        "abs_delta_r5": 0.0,
+        "saved_mrr_full": 0.5760762610970517,
+        "observed_mrr_full": 0.5760762599410316,
+        "abs_delta_mrr_full": 1.1560200574578516e-09,
+        "replay_seconds": 73.49880146980286,
+        "embed_seconds": 2.901517868041992,
+        "dense_eval_seconds": 5.451865911483765,
+        "trainable_parameters": 3548928,
+        "final_nce_loss": 1.189347267150879,
+        "rrf_seconds": 1.7508525848388672
+      },
+      "123": {
+        "saved_r1": 0.470275,
+        "observed_r1": 0.470275,
+        "abs_delta_r1": 0.0,
+        "within_5e-6": true,
+        "saved_r5": 0.6994083333333333,
+        "observed_r5": 0.6994083333333333,
+        "abs_delta_r5": 0.0,
+        "saved_mrr_full": 0.5760392692551759,
+        "observed_mrr_full": 0.5760392680835194,
+        "abs_delta_mrr_full": 1.1716565495589748e-09,
+        "replay_seconds": 73.88272619247437,
+        "embed_seconds": 2.9459805488586426,
+        "dense_eval_seconds": 5.277706623077393,
+        "trainable_parameters": 3548928,
+        "final_nce_loss": 1.4430876970291138,
+        "rrf_seconds": 1.8816595077514648
+      },
+      "456": {
+        "saved_r1": 0.4703583333333333,
+        "observed_r1": 0.4703583333333333,
+        "abs_delta_r1": 0.0,
+        "within_5e-6": true,
+        "saved_r5": 0.7000916666666667,
+        "observed_r5": 0.7000916666666667,
+        "abs_delta_r5": 0.0,
+        "saved_mrr_full": 0.5762384107822819,
+        "observed_mrr_full": 0.5762384096203046,
+        "abs_delta_mrr_full": 1.1619772921633853e-09,
+        "replay_seconds": 70.7914457321167,
+        "embed_seconds": 2.9275004863739014,
+        "dense_eval_seconds": 5.327064752578735,
+        "trainable_parameters": 3548928,
+        "final_nce_loss": 1.1347174644470215,
+        "rrf_seconds": 1.8055822849273682
+      }
+    },
+    "reference_checks": {
+      "informational_only": true,
+      "results": {
+        "minilm_pretrained": {
+          "saved_r1": 0.4606916666666667,
+          "observed_r1": 0.4606916666666667,
+          "abs_delta_r1": 0.0,
+          "within_5e-6": true,
+          "saved_r5": 0.686775,
+          "observed_r5": 0.686775,
+          "abs_delta_r5": 0.0,
+          "saved_mrr_full": 0.5659410915096571,
+          "observed_mrr_full": 0.5659410903280817,
+          "abs_delta_mrr_full": 1.1815753930832784e-09
+        },
+        "qwen_native_1024d": {
+          "saved_r1": 0.47619166666666674,
+          "observed_r1": 0.47619166666666674,
+          "abs_delta_r1": 0.0,
+          "within_5e-6": true,
+          "saved_r5": 0.6966083333333334,
+          "observed_r5": 0.6966083333333334,
+          "abs_delta_r5": 0.0,
+          "saved_mrr_full": 0.5786031167651934,
+          "observed_mrr_full": 0.578603115669228,
+          "abs_delta_mrr_full": 1.0959654295206178e-09
+        }
+      }
+    }
+  },
+  "systems": {
+    "bm25": {
+      "display_name": "BM25 Okapi (k1=1.5, b=0.75)",
+      "family": "bm25",
+      "kind": "sparse_baseline",
+      "role": "lexical_baseline",
+      "candidate_pool_definition": "BM25 top-200; deterministic score-descending, caption-row-ID-ascending ranking",
+      "id": "bm25",
+      "metrics": {
+        "r@1": 0.3165,
+        "r@5": 0.5331666666666668,
+        "mrr_full": 0.4204257174447461,
+        "mrr@200": 0.4202828280914408,
+        "candidate_pool_hit_rate": 0.9403166666666667,
+        "ranked_pool_hit@100": 0.8967333333333334,
+        "pool_size_mean": 200.0
+      },
+      "pool_size_stats": {
+        "min": 200,
+        "max": 200,
+        "mean": 200.0
+      },
+      "n_queries": 9997,
+      "n_image_groups": 2000
+    },
+    "minilm_pretrained": {
+      "display_name": "MiniLM-L6-v2 pretrained (dense)",
+      "family": "minilm_pretrained",
+      "kind": "dense_parent",
+      "role": "reference_only",
+      "seed": null,
+      "candidate_pool_definition": "dense top-200 (exact cosine, self excluded before top-k)",
+      "id": "minilm_pretrained",
+      "metrics": {
+        "r@1": 0.4606916666666667,
+        "r@5": 0.686775,
+        "mrr_full": 0.5659410903280817,
+        "mrr@200": 0.565918818443018,
+        "candidate_pool_hit_rate": 0.9913,
+        "ranked_pool_hit@100": 0.9790166666666666,
+        "pool_size_mean": 200.0
+      },
+      "pool_size_stats": {
+        "min": 200,
+        "max": 200,
+        "mean": 200.0
+      },
+      "n_queries": 9997,
+      "n_image_groups": 2000
+    },
+    "rrf_minilm_pretrained": {
+      "display_name": "BM25 + MiniLM pretrained RRF",
+      "family": "minilm_pretrained",
+      "kind": "hybrid",
+      "role": "reference_only",
+      "dense_parent": "minilm_pretrained",
+      "lexical_arm": "bm25",
+      "candidate_pool_definition": "fused union of dense top-100 and BM25 top-100 (at most 200 candidates)",
+      "rrf_k": 60,
+      "rrf_weights": [
+        1.0,
+        1.0
+      ],
+      "rrf_tie_break": "ascending integer caption row ID",
+      "id": "rrf_minilm_pretrained",
+      "metrics": {
+        "r@1": 0.41347500000000004,
+        "r@5": 0.6459916666666666,
+        "mrr_full": 0.5236788838036105,
+        "mrr@200": 0.5236788838036105,
+        "candidate_pool_hit_rate": 0.9838166666666667,
+        "ranked_pool_hit@100": 0.9708166666666667,
+        "pool_size_mean": 162.67584166666668
+      },
+      "pool_size_stats": {
+        "min": 113,
+        "max": 199,
+        "mean": 162.6732019605882
+      },
+      "n_queries": 9997,
+      "n_image_groups": 2000
+    },
+    "minilm_seed42": {
+      "display_name": "MiniLM contrastive seed 42 (dense)",
+      "family": "minilm",
+      "kind": "dense_parent",
+      "role": "primary",
+      "seed": 42,
+      "candidate_pool_definition": "dense top-200 (exact cosine, self excluded before top-k)",
+      "id": "minilm_seed42",
+      "metrics": {
+        "r@1": 0.4700749999999999,
+        "r@5": 0.6988916666666668,
+        "mrr_full": 0.5760762599410316,
+        "mrr@200": 0.5760563522304752,
+        "candidate_pool_hit_rate": 0.992,
+        "ranked_pool_hit@100": 0.9792000000000001,
+        "pool_size_mean": 200.0
+      },
+      "pool_size_stats": {
+        "min": 200,
+        "max": 200,
+        "mean": 200.0
+      },
+      "n_queries": 9997,
+      "n_image_groups": 2000
+    },
+    "rrf_minilm_seed42": {
+      "display_name": "BM25 + MiniLM seed 42 RRF",
+      "family": "minilm",
+      "kind": "hybrid",
+      "role": "primary",
+      "dense_parent": "minilm_seed42",
+      "lexical_arm": "bm25",
+      "candidate_pool_definition": "fused union of dense top-100 and BM25 top-100 (at most 200 candidates)",
+      "rrf_k": 60,
+      "rrf_weights": [
+        1.0,
+        1.0
+      ],
+      "rrf_tie_break": "ascending integer caption row ID",
+      "id": "rrf_minilm_seed42",
+      "metrics": {
+        "r@1": 0.42377499999999996,
+        "r@5": 0.6582083333333333,
+        "mrr_full": 0.5337827769812459,
+        "mrr@200": 0.5337827769812459,
+        "candidate_pool_hit_rate": 0.9844,
+        "ranked_pool_hit@100": 0.9719166666666668,
+        "pool_size_mean": 164.05215833333332
+      },
+      "pool_size_stats": {
+        "min": 110,
+        "max": 199,
+        "mean": 164.05031509452837
+      },
+      "n_queries": 9997,
+      "n_image_groups": 2000
+    },
+    "minilm_seed123": {
+      "display_name": "MiniLM contrastive seed 123 (dense)",
+      "family": "minilm",
+      "kind": "dense_parent",
+      "role": "primary",
+      "seed": 123,
+      "candidate_pool_definition": "dense top-200 (exact cosine, self excluded before top-k)",
+      "id": "minilm_seed123",
+      "metrics": {
+        "r@1": 0.470275,
+        "r@5": 0.6994083333333333,
+        "mrr_full": 0.5760392680835194,
+        "mrr@200": 0.5760193800446225,
+        "candidate_pool_hit_rate": 0.992,
+        "ranked_pool_hit@100": 0.9795750000000001,
+        "pool_size_mean": 200.0
+      },
+      "pool_size_stats": {
+        "min": 200,
+        "max": 200,
+        "mean": 200.0
+      },
+      "n_queries": 9997,
+      "n_image_groups": 2000
+    },
+    "rrf_minilm_seed123": {
+      "display_name": "BM25 + MiniLM seed 123 RRF",
+      "family": "minilm",
+      "kind": "hybrid",
+      "role": "primary",
+      "dense_parent": "minilm_seed123",
+      "lexical_arm": "bm25",
+      "candidate_pool_definition": "fused union of dense top-100 and BM25 top-100 (at most 200 candidates)",
+      "rrf_k": 60,
+      "rrf_weights": [
+        1.0,
+        1.0
+      ],
+      "rrf_tie_break": "ascending integer caption row ID",
+      "id": "rrf_minilm_seed123",
+      "metrics": {
+        "r@1": 0.42457500000000004,
+        "r@5": 0.6585083333333335,
+        "mrr_full": 0.5344810336838339,
+        "mrr@200": 0.5344810336838339,
+        "candidate_pool_hit_rate": 0.9847,
+        "ranked_pool_hit@100": 0.9713166666666666,
+        "pool_size_mean": 164.09711666666666
+      },
+      "pool_size_stats": {
+        "min": 111,
+        "max": 199,
+        "mean": 164.09532859857958
+      },
+      "n_queries": 9997,
+      "n_image_groups": 2000
+    },
+    "minilm_seed456": {
+      "display_name": "MiniLM contrastive seed 456 (dense)",
+      "family": "minilm",
+      "kind": "dense_parent",
+      "role": "primary",
+      "seed": 456,
+      "candidate_pool_definition": "dense top-200 (exact cosine, self excluded before top-k)",
+      "id": "minilm_seed456",
+      "metrics": {
+        "r@1": 0.4703583333333333,
+        "r@5": 0.7000916666666667,
+        "mrr_full": 0.5762384096203046,
+        "mrr@200": 0.5762180039466144,
+        "candidate_pool_hit_rate": 0.9919000000000001,
+        "ranked_pool_hit@100": 0.9792750000000001,
+        "pool_size_mean": 200.0
+      },
+      "pool_size_stats": {
+        "min": 200,
+        "max": 200,
+        "mean": 200.0
+      },
+      "n_queries": 9997,
+      "n_image_groups": 2000
+    },
+    "rrf_minilm_seed456": {
+      "display_name": "BM25 + MiniLM seed 456 RRF",
+      "family": "minilm",
+      "kind": "hybrid",
+      "role": "primary",
+      "dense_parent": "minilm_seed456",
+      "lexical_arm": "bm25",
+      "candidate_pool_definition": "fused union of dense top-100 and BM25 top-100 (at most 200 candidates)",
+      "rrf_k": 60,
+      "rrf_weights": [
+        1.0,
+        1.0
+      ],
+      "rrf_tie_break": "ascending integer caption row ID",
+      "id": "rrf_minilm_seed456",
+      "metrics": {
+        "r@1": 0.424075,
+        "r@5": 0.6589083333333333,
+        "mrr_full": 0.5340586950208677,
+        "mrr@200": 0.5340586950208677,
+        "candidate_pool_hit_rate": 0.9847,
+        "ranked_pool_hit@100": 0.9717166666666667,
+        "pool_size_mean": 164.02976666666666
+      },
+      "pool_size_stats": {
+        "min": 110,
+        "max": 199,
+        "mean": 164.02790837251175
+      },
+      "n_queries": 9997,
+      "n_image_groups": 2000
+    },
+    "qwen_native_1024d": {
+      "display_name": "Qwen3-Embedding-0.6B native 1024-d (dense)",
+      "family": "qwen_native_1024d",
+      "kind": "dense_parent",
+      "role": "primary",
+      "seed": null,
+      "qwen_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "embedding_dim": 1024,
+      "candidate_pool_definition": "dense top-200 (exact cosine, self excluded before top-k)",
+      "id": "qwen_native_1024d",
+      "metrics": {
+        "r@1": 0.47619166666666674,
+        "r@5": 0.6966083333333334,
+        "mrr_full": 0.578603115669228,
+        "mrr@200": 0.5785784053763832,
+        "candidate_pool_hit_rate": 0.9911,
+        "ranked_pool_hit@100": 0.9782000000000001,
+        "pool_size_mean": 200.0
+      },
+      "pool_size_stats": {
+        "min": 200,
+        "max": 200,
+        "mean": 200.0
+      },
+      "n_queries": 9997,
+      "n_image_groups": 2000
+    },
+    "rrf_qwen_native_1024d": {
+      "display_name": "BM25 + Qwen3-Embedding-0.6B native 1024-d RRF",
+      "family": "qwen_native_1024d",
+      "kind": "hybrid",
+      "role": "primary",
+      "dense_parent": "qwen_native_1024d",
+      "lexical_arm": "bm25",
+      "candidate_pool_definition": "fused union of dense top-100 and BM25 top-100 (at most 200 candidates)",
+      "rrf_k": 60,
+      "rrf_weights": [
+        1.0,
+        1.0
+      ],
+      "rrf_tie_break": "ascending integer caption row ID",
+      "id": "rrf_qwen_native_1024d",
+      "metrics": {
+        "r@1": 0.422575,
+        "r@5": 0.6535250000000001,
+        "mrr_full": 0.5314592665166709,
+        "mrr@200": 0.5314592665166709,
+        "candidate_pool_hit_rate": 0.9848000000000001,
+        "ranked_pool_hit@100": 0.9700166666666666,
+        "pool_size_mean": 163.940375
+      },
+      "pool_size_stats": {
+        "min": 117,
+        "max": 200,
+        "mean": 163.93928178453535
+      },
+      "n_queries": 9997,
+      "n_image_groups": 2000
+    }
+  },
+  "runtime_seconds": {
+    "data_load_seconds": 12.076946496963501,
+    "bm25_seconds": 4.373115301132202,
+    "minilm_pretrained_embed_seconds": 2.979649782180786,
+    "minilm_pretrained_dense_eval_seconds": 5.366371393203735,
+    "rrf_minilm_pretrained_seconds": 1.9548990726470947,
+    "qwen_load_seconds": 1.8662662506103516,
+    "qwen_embed_seconds": 23.509433269500732,
+    "qwen_dense_eval_seconds": 6.276825428009033,
+    "rrf_qwen_native_1024d_seconds": 1.7204415798187256,
+    "bootstrap_seconds": 1.895979642868042,
+    "total_seconds_before_artifacts": 312.9241855144501
+  },
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "datasets": "4.8.5",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "gpu": "Tesla T4",
+    "is_tesla_t4": true,
+    "cuda": "13.0",
+    "vram_gb": 15.64
+  },
+  "notes": [
+    "Descriptive only: the fresh confirmation gallery was already examined in checkpoint 1; this is a fixed shortlist experiment, not a new confirmatory test.",
+    "Primary MiniLM gate statistic: seed-averaged paired per-image delta over seeds 42,123,456 (average the three paired deltas per image first). Per-seed rows are diagnostics. Qwen is gated separately.",
+    "Latency is not measured in this notebook. quality_gate_pass covers only the three pre-frozen quality criteria; no full shortlist gate pass is declared.",
+    "BM25 is recomputed with deterministic descending-score, ascending-row-ID ties. The legacy BM25 helper's top-5-truncated MRR and its argpartition cutoff tie behavior are not used as a replay target, so legacy and current BM25 scalar values are not identical.",
+    "RRF is the retrieval-sprint/kit/rrf.py reference logic applied to integer caption row-ID lists with equal weights and k=60; ties are broken by ascending row ID.",
+    "Only the three frozen MiniLM seeds are replayed; Qwen is loaded once and embedded symmetrically without instruction. No new model or fusion constant is trained or selected here."
+  ]
+}

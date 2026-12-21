@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlixMedia local retrieval records v1",
+  "$defs": {
+    "queries": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "query"
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "split": {
+          "enum": [
+            "train",
+            "dev",
+            "test"
+          ]
+        },
+        "permission_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "redaction_checked": {
+          "const": true
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "query_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "editor_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "source": {
+          "enum": [
+            "live_search",
+            "log",
+            "live_request"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "intent": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "must_have": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "category": {
+          "enum": [
+            "visual",
+            "camera",
+            "mood",
+            "speech",
+            "identifier",
+            "compound"
+          ]
+        },
+        "used_asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "project_id",
+        "split",
+        "permission_id",
+        "redaction_checked",
+        "language",
+        "query_id",
+        "editor_id",
+        "session_id",
+        "task_id",
+        "source",
+        "text",
+        "intent",
+        "must_have",
+        "exclude",
+        "category",
+        "used_asset_ids"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "asset"
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "split": {
+          "enum": [
+            "train",
+            "dev",
+            "test"
+          ]
+        },
+        "permission_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "redaction_checked": {
+          "const": true
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "asset_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "duplicate_family": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "start_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "description_source": {
+          "enum": [
+            "catalog",
+            "independent_editor",
+            "approved_auto"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "transcript": {
+          "type": "string"
+        },
+        "orientation": {
+          "enum": [
+            "portrait",
+            "landscape",
+            "square",
+            "other"
+          ]
+        },
+        "media_type": {
+          "enum": [
+            "video",
+            "still",
+            "audio"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "project_id",
+        "split",
+        "permission_id",
+        "redaction_checked",
+        "language",
+        "asset_id",
+        "source_id",
+        "duplicate_family",
+        "start_ms",
+        "end_ms",
+        "description",
+        "description_source",
+        "tags",
+        "transcript",
+        "orientation",
+        "media_type"
+      ],
+      "additionalProperties": false
+    },
+    "judgments": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "judgment"
+        },
+        "query_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "asset_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "rater_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "stage": {
+          "enum": [
+            "blind",
+            "final"
+          ]
+        },
+        "grade": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "reason": {
+          "enum": [
+            "direct",
+            "minor_edit",
+            "partial",
+            "wrong",
+            "missing_constraint",
+            "excluded"
+          ]
+        },
+        "rubric_version": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        }
+      },
+      "required": [
+        "kind",
+        "query_id",
+        "asset_id",
+        "rater_id",
+        "stage",
+        "grade",
+        "reason",
+        "rubric_version"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "coverage"
+        },
+        "query_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "reviewer_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "status": {
+          "enum": [
+            "answerable",
+            "verified_absent",
+            "unresolved"
+          ]
+        },
+        "evidence": {
+          "enum": [
+            "graded_hit",
+            "catalog_audit",
+            "pool_only"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "query_id",
+        "reviewer_id",
+        "status",
+        "evidence"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/queries"
+    },
+    {
+      "$ref": "#/$defs/assets"
+    },
+    {
+      "$ref": "#/$defs/judgments"
+    },
+    {
+      "$ref": "#/$defs/coverage"
+    }
+  ]
+}

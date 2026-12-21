@@ -1,0 +1,437 @@
+{
+  "machine": {
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) CPU @ 2.00GHz\nCPU family:                              6\nModel:                                   85\nThread(s) per core:                      2\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                3\nBogoMIPS:                                4000.34\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat md_clear arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               64 KiB (2 instances)\nL1i cache:                               64 KiB (2 instances)\nL2 cache:                                2 MiB (2 instances)\nL3 cache:                                38.5 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Mitigation; PTE Inversion\nVulnerability Mds:                       Mitigation; Clear CPU buffers; SMT Host state unknown\nVulnerability Meltdown:                  Mitigation; PTI\nVulnerability Mmio stale data:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; IBRS; IBPB conditional; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI SW loop, KVM SW loop\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Mitigation; Clear CPU buffers; SMT Host state unknown\nVulnerability Vmscape:                   Not affected\n",
+    "model_name": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "logical_cpus": 4,
+    "cpus_field": "4",
+    "cores_per_socket": "2",
+    "sockets": "1",
+    "threads_per_core": "2",
+    "architecture": "x86_64",
+    "cpu_max_mhz": null,
+    "cpu_min_mhz": null,
+    "ram_gib": 31.346603393554688,
+    "thread_count_set": 4,
+    "power_governor": "unavailable (not exposed by virtualized Kaggle runtime)",
+    "turbo": "unavailable",
+    "power_note": "Kaggle virtual machine; no host power management UI was available. No concurrent workload; all configs run sequentially in fresh processes.",
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "datasets": "4.8.5",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "cuda_available_for_training_replay": true,
+    "gpu_model": "Tesla T4"
+  },
+  "onnx_export_check": {
+    "fp32_vs_pytorch_fp32": {
+      "max_abs_embedding_diff": 1.4528632164001465e-07,
+      "mean_cosine": 1.0
+    },
+    "int8_vs_pytorch_fp32": {
+      "max_abs_embedding_diff": 0.05661174654960632,
+      "mean_cosine": 0.9685844779014587
+    },
+    "int8_vs_onnx_fp32": {
+      "max_abs_embedding_diff": 0.056611768901348114,
+      "mean_cosine": 0.9685844779014587
+    },
+    "onnx_fp32_bytes": 90390941,
+    "onnx_int8_bytes": 22886099,
+    "weight_type": "QInt8",
+    "export_seconds": 1.7251653671264648,
+    "quantize_seconds": 0.9958384037017822,
+    "opset": 17,
+    "max_length": 128
+  },
+  "memory_samples": {
+    "pretrained_minilm_fp32": {
+      "peak_sampled_rss_gib": 1.0046615600585938,
+      "peak_sampled_hwm_gib": 1.0046615600585938,
+      "n_samples": 7520,
+      "returncode": 0,
+      "seconds": 154.4257116317749
+    },
+    "finetuned_minilm_fp32": {
+      "peak_sampled_rss_gib": 1.0610008239746094,
+      "peak_sampled_hwm_gib": 1.0610008239746094,
+      "n_samples": 7574,
+      "returncode": 0,
+      "seconds": 155.4911994934082
+    },
+    "onnx_minilm_fp32": {
+      "peak_sampled_rss_gib": 0.9832115173339844,
+      "peak_sampled_hwm_gib": 0.9865684509277344,
+      "n_samples": 2973,
+      "returncode": 0,
+      "seconds": 61.23549008369446
+    },
+    "onnx_minilm_int8": {
+      "peak_sampled_rss_gib": 0.9352684020996094,
+      "peak_sampled_hwm_gib": 0.9352684020996094,
+      "n_samples": 2779,
+      "returncode": 0,
+      "seconds": 57.078675270080566
+    }
+  },
+  "old_ru_maxrss_gib_inherited_invalid": {
+    "pretrained_minilm_fp32": 2.5090675354003906,
+    "finetuned_minilm_fp32": 2.5090675354003906,
+    "onnx_minilm_fp32": 2.5090675354003906,
+    "onnx_minilm_int8": 2.5090675354003906
+  },
+  "gates": {
+    "minilm_memory_le_2gib": {
+      "pretrained_minilm_fp32": true,
+      "finetuned_minilm_fp32": true,
+      "onnx_minilm_fp32": true,
+      "onnx_minilm_int8": true
+    },
+    "batch1_p95_le_100ms": {
+      "pretrained_minilm_fp32": false,
+      "finetuned_minilm_fp32": false,
+      "onnx_minilm_fp32": true,
+      "onnx_minilm_int8": true
+    },
+    "batch1_p99_le_200ms": {
+      "pretrained_minilm_fp32": true,
+      "finetuned_minilm_fp32": true,
+      "onnx_minilm_fp32": true,
+      "onnx_minilm_int8": true
+    },
+    "int8_r1_degradation_pp_vs_onnx_fp32": 0.19166666666671772,
+    "int8_r1_degradation_pp_vs_pytorch_finetuned": 0.19166666666671772,
+    "int8_r1_degradation_gate_le_0_5pp": true,
+    "int8_throughput_speedup_vs_onnx_fp32": 1.3278628782970976,
+    "int8_latency_speedup_vs_onnx_fp32": 1.338916582847722,
+    "int8_throughput_speedup_vs_pytorch_finetuned": 7.416999425916088,
+    "int8_speedup_gate_ge_1_5x_vs_onnx_fp32": false,
+    "qwen_cpu_batch1_p95_le_100ms": false,
+    "qwen_cpu_batch1_p99_le_200ms": false
+  },
+  "results": {
+    "pretrained_minilm_fp32": {
+      "config": "pretrained_minilm_fp32",
+      "threads": 4,
+      "load_seconds": 7.497772455215454,
+      "index_build_seconds": 13.941362142562866,
+      "peak_rss_gib": 1.0046615600585938,
+      "quality": {
+        "r@1": 0.46079166666666643,
+        "r@5": 0.6869749999999967,
+        "mrr": 0.5659630574198841,
+        "n_images": 2000,
+        "n_queries": 9997,
+        "encode_seconds": 37.642030000686646
+      },
+      "batches": [
+        {
+          "batch_size": 1,
+          "measurement_calls": 1000,
+          "measured_query_instances": 1000,
+          "batch_p50_ms": 94.96836100004202,
+          "batch_p95_ms": 145.06037880008762,
+          "batch_p99_ms": 151.23053359998153,
+          "mean_call_ms": 92.6323695150031,
+          "throughput_queries_per_s": 10.795362412034986,
+          "warmup_batches": 20,
+          "total_query_instances_all_including_warmup": 1020
+        },
+        {
+          "batch_size": 8,
+          "measurement_calls": 125,
+          "measured_query_instances": 1000,
+          "batch_p50_ms": 153.18849900006626,
+          "batch_p95_ms": 164.34223080007087,
+          "batch_p99_ms": 170.49329991994458,
+          "mean_call_ms": 146.1967986799964,
+          "throughput_queries_per_s": 54.72076045598536,
+          "warmup_batches": 20,
+          "total_query_instances_all_including_warmup": 1160
+        },
+        {
+          "batch_size": 32,
+          "measurement_calls": 32,
+          "measured_query_instances": 1000,
+          "batch_p50_ms": 193.88529749994632,
+          "batch_p95_ms": 251.20119759998258,
+          "batch_p99_ms": 271.83327276002046,
+          "mean_call_ms": 200.67181621874397,
+          "throughput_queries_per_s": 155.72690071203462,
+          "warmup_batches": 20,
+          "total_query_instances_all_including_warmup": 1640
+        }
+      ],
+      "embedding_dim": 384,
+      "docs": 5000,
+      "queries": 1000,
+      "hostname": "8dde967941ae",
+      "python": "3.13.16",
+      "peak_rss_gib_first_run_ru_maxrss_inherited_invalid": 2.5090675354003906,
+      "peak_rss_source": "parent-sampled /proc/<pid>/status VmHWM after exec; child ru_maxrss was invalid due inherited parent high-water",
+      "memory_recheck_seconds": 154.4257116317749
+    },
+    "finetuned_minilm_fp32": {
+      "config": "finetuned_minilm_fp32",
+      "threads": 4,
+      "load_seconds": 7.717438220977783,
+      "index_build_seconds": 13.801182270050049,
+      "peak_rss_gib": 1.0610008239746094,
+      "quality": {
+        "r@1": 0.4699750000000003,
+        "r@5": 0.6987916666666633,
+        "mrr": 0.5760390634047179,
+        "n_images": 2000,
+        "n_queries": 9997,
+        "encode_seconds": 38.55819129943848
+      },
+      "batches": [
+        {
+          "batch_size": 1,
+          "measurement_calls": 1000,
+          "measured_query_instances": 1000,
+          "batch_p50_ms": 98.64208699997334,
+          "batch_p95_ms": 143.17027664995408,
+          "batch_p99_ms": 146.82542089998492,
+          "mean_call_ms": 94.26000674300042,
+          "throughput_queries_per_s": 10.608953198215831,
+          "warmup_batches": 20,
+          "total_query_instances_all_including_warmup": 1020
+        },
+        {
+          "batch_size": 8,
+          "measurement_calls": 125,
+          "measured_query_instances": 1000,
+          "batch_p50_ms": 152.89073799999642,
+          "batch_p95_ms": 166.41349940002783,
+          "batch_p99_ms": 175.01594351998392,
+          "mean_call_ms": 147.7916724799961,
+          "throughput_queries_per_s": 54.130248787074365,
+          "warmup_batches": 20,
+          "total_query_instances_all_including_warmup": 1160
+        },
+        {
+          "batch_size": 32,
+          "measurement_calls": 32,
+          "measured_query_instances": 1000,
+          "batch_p50_ms": 197.54248650002637,
+          "batch_p95_ms": 245.87984795005582,
+          "batch_p99_ms": 253.80169209000655,
+          "mean_call_ms": 200.5329388749999,
+          "throughput_queries_per_s": 155.83474802351228,
+          "warmup_batches": 20,
+          "total_query_instances_all_including_warmup": 1640
+        }
+      ],
+      "embedding_dim": 384,
+      "docs": 5000,
+      "queries": 1000,
+      "hostname": "8dde967941ae",
+      "python": "3.13.16",
+      "peak_rss_gib_first_run_ru_maxrss_inherited_invalid": 2.5090675354003906,
+      "peak_rss_source": "parent-sampled /proc/<pid>/status VmHWM after exec; child ru_maxrss was invalid due inherited parent high-water",
+      "memory_recheck_seconds": 155.4911994934082
+    },
+    "onnx_minilm_fp32": {
+      "config": "onnx_minilm_fp32",
+      "threads": 4,
+      "load_seconds": 7.247462511062622,
+      "index_build_seconds": 13.712854385375977,
+      "peak_rss_gib": 0.9865684509277344,
+      "quality": {
+        "r@1": 0.4699750000000003,
+        "r@5": 0.6987916666666633,
+        "mrr": 0.5760396128552674,
+        "n_images": 2000,
+        "n_queries": 9997,
+        "encode_seconds": 37.59218764305115
+      },
+      "batches": [
+        {
+          "batch_size": 1,
+          "measurement_calls": 1000,
+          "measured_query_instances": 1000,
+          "batch_p50_ms": 17.911749500001406,
+          "batch_p95_ms": 24.07693529995072,
+          "batch_p99_ms": 30.143305979988774,
+          "mean_call_ms": 16.875336867995653,
+          "throughput_queries_per_s": 59.25807631707288,
+          "warmup_batches": 20,
+          "total_query_instances_all_including_warmup": 1020
+        },
+        {
+          "batch_size": 8,
+          "measurement_calls": 125,
+          "measured_query_instances": 1000,
+          "batch_p50_ms": 91.84711399984735,
+          "batch_p95_ms": 129.68716280006447,
+          "batch_p99_ms": 155.05397120008644,
+          "mean_call_ms": 96.77961274400332,
+          "throughput_queries_per_s": 82.66203772855764,
+          "warmup_batches": 20,
+          "total_query_instances_all_including_warmup": 1160
+        },
+        {
+          "batch_size": 32,
+          "measurement_calls": 32,
+          "measured_query_instances": 1000,
+          "batch_p50_ms": 189.51881199996023,
+          "batch_p95_ms": 244.78288034996467,
+          "batch_p99_ms": 254.2432786200402,
+          "mean_call_ms": 188.3569972500183,
+          "throughput_queries_per_s": 165.9083573015335,
+          "warmup_batches": 20,
+          "total_query_instances_all_including_warmup": 1640
+        }
+      ],
+      "embedding_dim": 384,
+      "docs": 5000,
+      "queries": 1000,
+      "hostname": "8dde967941ae",
+      "python": "3.13.16",
+      "peak_rss_gib_first_run_ru_maxrss_inherited_invalid": 2.5090675354003906,
+      "peak_rss_source": "parent-sampled /proc/<pid>/status VmHWM after exec; child ru_maxrss was invalid due inherited parent high-water",
+      "memory_recheck_seconds": 61.23549008369446
+    },
+    "onnx_minilm_int8": {
+      "config": "onnx_minilm_int8",
+      "threads": 4,
+      "load_seconds": 7.094945907592773,
+      "index_build_seconds": 11.6907217502594,
+      "peak_rss_gib": 0.9352684020996094,
+      "quality": {
+        "r@1": 0.46805833333333313,
+        "r@5": 0.691141666666663,
+        "mrr": 0.5719871938747658,
+        "n_images": 2000,
+        "n_queries": 9997,
+        "encode_seconds": 33.61861324310303
+      },
+      "batches": [
+        {
+          "batch_size": 1,
+          "measurement_calls": 1000,
+          "measured_query_instances": 1000,
+          "batch_p50_ms": 12.001944999838088,
+          "batch_p95_ms": 17.982401299968842,
+          "batch_p99_ms": 19.621793550004437,
+          "mean_call_ms": 12.708644201001562,
+          "throughput_queries_per_s": 78.68659978073747,
+          "warmup_batches": 20,
+          "total_query_instances_all_including_warmup": 1020
+        },
+        {
+          "batch_size": 8,
+          "measurement_calls": 125,
+          "measured_query_instances": 1000,
+          "batch_p50_ms": 68.58653100016454,
+          "batch_p95_ms": 104.50456520002261,
+          "batch_p99_ms": 140.7103336400361,
+          "mean_call_ms": 72.06080040800043,
+          "throughput_queries_per_s": 111.01736248702302,
+          "warmup_batches": 20,
+          "total_query_instances_all_including_warmup": 1160
+        },
+        {
+          "batch_size": 32,
+          "measurement_calls": 32,
+          "measured_query_instances": 1000,
+          "batch_p50_ms": 170.7273729998633,
+          "batch_p95_ms": 209.6482750498808,
+          "batch_p99_ms": 221.17106619985637,
+          "mean_call_ms": 170.92777015623994,
+          "throughput_queries_per_s": 182.8257630192877,
+          "warmup_batches": 20,
+          "total_query_instances_all_including_warmup": 1640
+        }
+      ],
+      "embedding_dim": 384,
+      "docs": 5000,
+      "queries": 1000,
+      "hostname": "8dde967941ae",
+      "python": "3.13.16",
+      "peak_rss_gib_first_run_ru_maxrss_inherited_invalid": 2.5090675354003906,
+      "peak_rss_source": "parent-sampled /proc/<pid>/status VmHWM after exec; child ru_maxrss was invalid due inherited parent high-water",
+      "memory_recheck_seconds": 57.078675270080566
+    }
+  },
+  "qwen_status": {
+    "initial_5000_doc_cpu_index_attempt": "cancelled after several minutes; not a memory failure",
+    "separate_batch1_probe": "completed: qwen_cpu_batch1_probe.json"
+  },
+  "reproduction_from_main_run": {
+    "repro_metrics": {
+      "r@1": 0.4700749999999999,
+      "r@5": 0.6988916666666668,
+      "mrr": 0.5760762610970517
+    },
+    "deltas": {
+      "r@1": -1.1102230246251565e-16,
+      "r@5": 0.0,
+      "mrr": 0.0
+    },
+    "repro_ok": true,
+    "replay_seconds": 56.6204936504364
+  },
+  "notebook_elapsed_seconds_at_finalize": 1639.3084285259247,
+  "evaluation_protocol": {
+    "latency_gallery": {
+      "source": "checkpoint1 fresh validation gallery",
+      "selection": "seed 1729 shuffle: first 5000 captions documents, next 1000 distinct captions queries",
+      "documents": 5000,
+      "queries": 1000,
+      "used_for": "latency and throughput only"
+    },
+    "quality_gallery": {
+      "source": "checkpoint1 fresh confirmation gallery",
+      "n_image_groups": 2000,
+      "n_captions_queries": 9997,
+      "self_excluded": true,
+      "relevance": "all other captions in same image group",
+      "averaging": "macro over the 2000 image groups (equal weight per image); not unweighted per caption",
+      "zero_relevant_queries": 0,
+      "reason_zero_relevant_queries": 0,
+      "why": "every selected group has at least two captions; all captions in each group are in the gallery",
+      "note": "0.469975 is a group-macro score on this quality gallery, not Hit@1 over the 1000-query latency pool. Values similar to checkpoint1 because same gallery; CPU vs GPU ranking/order gives slight shifts (~0.01pp)."
+    },
+    "int8": {
+      "same_session_both_roles": true,
+      "roles": [
+        "timing document index",
+        "latency query embeddings",
+        "quality gallery all 9997 captions"
+      ],
+      "does_not_mix_fp32_docs_with_int8_queries": true
+    },
+    "quality_result_metadata": {
+      "n_images": 2000,
+      "n_queries": 9997
+    }
+  },
+  "qwen_cpu_batch1_probe": {
+    "config": "qwen3-embedding-0.6b_fp32_cpu_batch1_probe",
+    "threads": 4,
+    "gpu_used": false,
+    "load_seconds": 11.072269916534424,
+    "index_docs": 128,
+    "index_seconds": 40.80683928399998,
+    "warmup_calls": 20,
+    "measured_calls": 1000,
+    "distinct_queries": 1000,
+    "p50_ms": 444.4493044999831,
+    "p95_ms": 556.884552950001,
+    "p99_ms": 609.7957965800686,
+    "mean_ms": 439.3841210999,
+    "min_ms": 309.539750001127,
+    "max_ms": 1024.584619000052,
+    "throughput_qps": 2.2759129244333436,
+    "continuation_seconds": 131.0017340183258,
+    "scope": "batch-one only, small 128-document real index; not directly comparable to the 5,000-doc MiniLM table. Load/index build excluded from query latency; exact top-5 search over 128 docs included.",
+    "note": "First 700 measured in the first cell before a soft 300-second cap; remaining queries 700-999 measured immediately in this same live kernel/process. Combined: 1,000 distinct batch-one calls after 20 warmups.",
+    "provenance": "Values captured from the Kaggle notebook's printed JSON after the continuation cell completed; the Kaggle working file is /kaggle/working/qwen_cpu_batch1_probe.json (same JSON dumped by the probe). If a digit differs, the Kaggle file is authoritative."
+  }
+}

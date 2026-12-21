@@ -1,0 +1,75 @@
+{
+  "profile": "main",
+  "train_groups": 40000,
+  "batch_groups": 128,
+  "total_steps": 1000,
+  "top_layers": 2,
+  "encoder_lr": 3e-06,
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.1,
+  "grad_clip": 1.0,
+  "tau": 0.05,
+  "max_length": 64,
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "eval_steps": [
+    100,
+    250,
+    500,
+    750,
+    1000
+  ],
+  "val_images": 2000,
+  "test_images": 2000,
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "dataset_name": "sentence-transformers/coco-captions",
+  "dataset_revision": "bd2601822b9af9a41656d678ffbd5c80d81e276a",
+  "qwen_name": "Qwen/Qwen3-Embedding-0.6B",
+  "bge_name": "BAAI/bge-small-en-v1.5",
+  "qwen_batch_size": 32,
+  "bge_batch_size": 64,
+  "benchmark_qwen": true,
+  "benchmark_bge": true,
+  "fresh_val_seed": 707,
+  "fresh_test_seed": 808,
+  "data": {
+    "caption_cycles_found": 82796,
+    "eligible_groups": 82790,
+    "cycle_length_distribution": {
+      "1": 6,
+      "2": 7,
+      "3": 8,
+      "4": 92,
+      "5": 82500,
+      "6": 183
+    },
+    "splits": {
+      "train": 74511,
+      "val": 4139,
+      "test": 4140
+    },
+    "selected_train_groups": 40000,
+    "old_val_groups_excluded": 512,
+    "old_test_groups_excluded": 2000,
+    "fresh_val_groups": 2000,
+    "fresh_test_groups": 2000,
+    "fresh_test_captions": 9997,
+    "fresh_val_captions": 9997
+  },
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "datasets": "5.0.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "vram_gb": 15.64
+  }
+}

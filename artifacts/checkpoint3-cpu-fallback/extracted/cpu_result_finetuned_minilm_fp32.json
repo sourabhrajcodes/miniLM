@@ -1,0 +1,61 @@
+{
+  "config": "finetuned_minilm_fp32",
+  "threads": 4,
+  "load_seconds": 7.717438220977783,
+  "index_build_seconds": 13.801182270050049,
+  "peak_rss_gib": 1.0610008239746094,
+  "quality": {
+    "r@1": 0.4699750000000003,
+    "r@5": 0.6987916666666633,
+    "mrr": 0.5760390634047179,
+    "n_images": 2000,
+    "n_queries": 9997,
+    "encode_seconds": 38.55819129943848
+  },
+  "batches": [
+    {
+      "batch_size": 1,
+      "measurement_calls": 1000,
+      "measured_query_instances": 1000,
+      "batch_p50_ms": 98.64208699997334,
+      "batch_p95_ms": 143.17027664995408,
+      "batch_p99_ms": 146.82542089998492,
+      "mean_call_ms": 94.26000674300042,
+      "throughput_queries_per_s": 10.608953198215831,
+      "warmup_batches": 20,
+      "total_query_instances_all_including_warmup": 1020
+    },
+    {
+      "batch_size": 8,
+      "measurement_calls": 125,
+      "measured_query_instances": 1000,
+      "batch_p50_ms": 152.89073799999642,
+      "batch_p95_ms": 166.41349940002783,
+      "batch_p99_ms": 175.01594351998392,
+      "mean_call_ms": 147.7916724799961,
+      "throughput_queries_per_s": 54.130248787074365,
+      "warmup_batches": 20,
+      "total_query_instances_all_including_warmup": 1160
+    },
+    {
+      "batch_size": 32,
+      "measurement_calls": 32,
+      "measured_query_instances": 1000,
+      "batch_p50_ms": 197.54248650002637,
+      "batch_p95_ms": 245.87984795005582,
+      "batch_p99_ms": 253.80169209000655,
+      "mean_call_ms": 200.5329388749999,
+      "throughput_queries_per_s": 155.83474802351228,
+      "warmup_batches": 20,
+      "total_query_instances_all_including_warmup": 1640
+    }
+  ],
+  "embedding_dim": 384,
+  "docs": 5000,
+  "queries": 1000,
+  "hostname": "8dde967941ae",
+  "python": "3.13.16",
+  "peak_rss_gib_first_run_ru_maxrss_inherited_invalid": 2.5090675354003906,
+  "peak_rss_source": "parent-sampled /proc/<pid>/status VmHWM after exec; child ru_maxrss was invalid due inherited parent high-water",
+  "memory_recheck_seconds": 155.4911994934082
+}

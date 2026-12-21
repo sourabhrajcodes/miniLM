@@ -1,0 +1,61 @@
+{
+  "config": "onnx_minilm_int8",
+  "threads": 4,
+  "load_seconds": 7.094945907592773,
+  "index_build_seconds": 11.6907217502594,
+  "peak_rss_gib": 0.9352684020996094,
+  "quality": {
+    "r@1": 0.46805833333333313,
+    "r@5": 0.691141666666663,
+    "mrr": 0.5719871938747658,
+    "n_images": 2000,
+    "n_queries": 9997,
+    "encode_seconds": 33.61861324310303
+  },
+  "batches": [
+    {
+      "batch_size": 1,
+      "measurement_calls": 1000,
+      "measured_query_instances": 1000,
+      "batch_p50_ms": 12.001944999838088,
+      "batch_p95_ms": 17.982401299968842,
+      "batch_p99_ms": 19.621793550004437,
+      "mean_call_ms": 12.708644201001562,
+      "throughput_queries_per_s": 78.68659978073747,
+      "warmup_batches": 20,
+      "total_query_instances_all_including_warmup": 1020
+    },
+    {
+      "batch_size": 8,
+      "measurement_calls": 125,
+      "measured_query_instances": 1000,
+      "batch_p50_ms": 68.58653100016454,
+      "batch_p95_ms": 104.50456520002261,
+      "batch_p99_ms": 140.7103336400361,
+      "mean_call_ms": 72.06080040800043,
+      "throughput_queries_per_s": 111.01736248702302,
+      "warmup_batches": 20,
+      "total_query_instances_all_including_warmup": 1160
+    },
+    {
+      "batch_size": 32,
+      "measurement_calls": 32,
+      "measured_query_instances": 1000,
+      "batch_p50_ms": 170.7273729998633,
+      "batch_p95_ms": 209.6482750498808,
+      "batch_p99_ms": 221.17106619985637,
+      "mean_call_ms": 170.92777015623994,
+      "throughput_queries_per_s": 182.8257630192877,
+      "warmup_batches": 20,
+      "total_query_instances_all_including_warmup": 1640
+    }
+  ],
+  "embedding_dim": 384,
+  "docs": 5000,
+  "queries": 1000,
+  "hostname": "8dde967941ae",
+  "python": "3.13.16",
+  "peak_rss_gib_first_run_ru_maxrss_inherited_invalid": 2.5090675354003906,
+  "peak_rss_source": "parent-sampled /proc/<pid>/status VmHWM after exec; child ru_maxrss was invalid due inherited parent high-water",
+  "memory_recheck_seconds": 57.078675270080566
+}

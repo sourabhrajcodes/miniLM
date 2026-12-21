@@ -1,0 +1,9 @@
+*.jsonl
+!empty/*.jsonl
+__pycache__/
+private/
+*.npy
+*.npz
+*.parquet
+*.pt
+*.bin

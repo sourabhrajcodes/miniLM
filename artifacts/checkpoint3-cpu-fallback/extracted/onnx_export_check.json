@@ -1,0 +1,21 @@
+{
+  "fp32_vs_pytorch_fp32": {
+    "max_abs_embedding_diff": 1.4528632164001465e-07,
+    "mean_cosine": 1.0
+  },
+  "int8_vs_pytorch_fp32": {
+    "max_abs_embedding_diff": 0.05661174654960632,
+    "mean_cosine": 0.9685844779014587
+  },
+  "int8_vs_onnx_fp32": {
+    "max_abs_embedding_diff": 0.056611768901348114,
+    "mean_cosine": 0.9685844779014587
+  },
+  "onnx_fp32_bytes": 90390941,
+  "onnx_int8_bytes": 22886099,
+  "weight_type": "QInt8",
+  "export_seconds": 1.7251653671264648,
+  "quantize_seconds": 0.9958384037017822,
+  "opset": 17,
+  "max_length": 128
+}

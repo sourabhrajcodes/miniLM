@@ -1,0 +1,392 @@
+{
+  "config": {
+    "profile": "gpu-fp16",
+    "seed_reproduce": 42,
+    "expected_seed42_fresh": {
+      "r@1": 0.470075,
+      "r@5": 0.6988916666666668,
+      "mrr": 0.5760762610970517
+    },
+    "seed_timing": 1729,
+    "train_groups": 40000,
+    "batch_groups": 128,
+    "total_steps": 1000,
+    "top_layers": 2,
+    "encoder_lr": 3e-06,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.1,
+    "grad_clip": 1.0,
+    "tau": 0.05,
+    "train_max_length": 64,
+    "max_length": 128,
+    "docs": 5000,
+    "queries": 600,
+    "batch_sizes": [
+      1,
+      8,
+      32
+    ],
+    "rounds": 3,
+    "warmup_batches": 20,
+    "single_calls_per_round": 200,
+    "batched_calls_per_round": 10,
+    "cpu_threads": 2,
+    "run_cpu": false,
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "qwen_name": "Qwen/Qwen3-Embedding-0.6B",
+    "qwen_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "dataset_name": "sentence-transformers/coco-captions",
+    "dataset_revision": "bd2601822b9af9a41656d678ffbd5c80d81e276a",
+    "fresh_val_seed": 707,
+    "fresh_test_seed": 808,
+    "arms": [
+      "MiniLM384",
+      "Qwen1024",
+      "Qwen384"
+    ],
+    "gates": {
+      "gpu_interactive_p95_ms_max": 100.0,
+      "gpu_peak_reserved_gib_max": 12.0
+    },
+    "hourly_rate_usd": null,
+    "price_source": null
+  },
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "datasets": "4.8.5",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "cpu_count": 4,
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "thread_env": {
+      "TOKENIZERS_PARALLELISM": "false",
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    },
+    "torch_num_threads": 2
+  },
+  "reproduction": {
+    "seed": 42,
+    "expected_fresh_metrics": {
+      "r@1": 0.470075,
+      "r@5": 0.6988916666666668,
+      "mrr": 0.5760762610970517
+    },
+    "observed_fresh_metrics": {
+      "r@1": 0.4700749999999999,
+      "r@5": 0.6988916666666668,
+      "mrr": 0.5760762610970517
+    },
+    "deltas": {
+      "r@1": -1.1102230246251565e-16,
+      "r@5": 0.0,
+      "mrr": 0.0
+    },
+    "matches_saved_checkpoint1": true,
+    "reproduction_runtime_seconds": 71.4026780128479,
+    "trainable_params": 3548928,
+    "full_state_path": "minilm_seed42_encoder_state_dict.pt",
+    "full_state_sha256": "d9cbbdb3a3257a6b04d2700ab1dff8f1f68109f8f8abce9aa91f320f9112ac9b",
+    "full_state_bytes": 90889622,
+    "top2_state_path": "minilm_seed42_top2_state_dict.pt",
+    "top2_state_parameter_count": 3548928,
+    "tokenizer_dir": "minilm_tokenizer",
+    "reload_max_abs_embedding_diff": 0.0,
+    "layer_prefixes": [
+      "backbone.encoder.layer.4.",
+      "backbone.encoder.layer.5."
+    ]
+  },
+  "clipping": {
+    "MiniLM384": {
+      "docs": {
+        "n": 5000,
+        "max": 48,
+        "mean": 13.8792,
+        "p95": 19.0,
+        "fraction_over_limit": 0.0
+      },
+      "queries": {
+        "n": 600,
+        "max": 44,
+        "mean": 13.951666666666666,
+        "p95": 19.0,
+        "fraction_over_limit": 0.0
+      }
+    },
+    "Qwen": {
+      "docs": {
+        "n": 5000,
+        "max": 42,
+        "mean": 12.8384,
+        "p95": 18.0,
+        "fraction_over_limit": 0.0
+      },
+      "queries": {
+        "n": 600,
+        "max": 43,
+        "mean": 12.896666666666667,
+        "p95": 18.0,
+        "fraction_over_limit": 0.0
+      }
+    }
+  },
+  "index_build_seconds": {
+    "MiniLM384": 2.4151496909999537,
+    "Qwen1024": 11.200670881000008,
+    "Qwen384": 11.352202536999982
+  },
+  "index_raw_bytes": {
+    "MiniLM384": 7680000,
+    "Qwen1024": 20480000,
+    "Qwen384": 7680000
+  },
+  "summary": [
+    {
+      "arm": "MiniLM384",
+      "device": "gpu",
+      "batch_size": 1,
+      "batch_wall_latency_ms_mean": 21.188278886668854,
+      "p50_ms": 21.11750499997811,
+      "p95_ms": 22.416233149999698,
+      "p99_ms": 24.46575199000562,
+      "max_round_p95_ms": 22.75430620003362,
+      "round_p95_ms": [
+        22.010035500034064,
+        22.75430620003362,
+        22.07806059991526
+      ],
+      "throughput_texts_per_s": 47.195905120409535,
+      "n_calls": 600,
+      "n_texts": 600
+    },
+    {
+      "arm": "MiniLM384",
+      "device": "gpu",
+      "batch_size": 8,
+      "batch_wall_latency_ms_mean": 26.379444566669008,
+      "p50_ms": 26.162704999990183,
+      "p95_ms": 27.594559449966024,
+      "p99_ms": 28.82609979000904,
+      "max_round_p95_ms": 28.017988250013556,
+      "round_p95_ms": [
+        27.4025975499967,
+        27.02502179994326,
+        28.017988250013556
+      ],
+      "throughput_texts_per_s": 303.266430791654,
+      "n_calls": 30,
+      "n_texts": 240
+    },
+    {
+      "arm": "MiniLM384",
+      "device": "gpu",
+      "batch_size": 32,
+      "batch_wall_latency_ms_mean": 42.59973706665505,
+      "p50_ms": 42.58931699996538,
+      "p95_ms": 44.828848849994074,
+      "p99_ms": 45.00118469000654,
+      "max_round_p95_ms": 44.98188245000847,
+      "round_p95_ms": [
+        43.453774950015145,
+        44.98188245000847,
+        43.158287249980276
+      ],
+      "throughput_texts_per_s": 751.1783453012906,
+      "n_calls": 30,
+      "n_texts": 960
+    },
+    {
+      "arm": "Qwen1024",
+      "device": "gpu",
+      "batch_size": 1,
+      "batch_wall_latency_ms_mean": 101.31203598000184,
+      "p50_ms": 101.21360700000537,
+      "p95_ms": 106.06619710009112,
+      "p99_ms": 126.31542956002873,
+      "max_round_p95_ms": 106.43634170005498,
+      "round_p95_ms": [
+        105.07440014999645,
+        106.0704878000365,
+        106.43634170005498
+      ],
+      "throughput_texts_per_s": 9.870495547018635,
+      "n_calls": 600,
+      "n_texts": 600
+    },
+    {
+      "arm": "Qwen1024",
+      "device": "gpu",
+      "batch_size": 8,
+      "batch_wall_latency_ms_mean": 88.7935885333377,
+      "p50_ms": 88.59636149998096,
+      "p95_ms": 92.84873190000836,
+      "p99_ms": 94.41623413994932,
+      "max_round_p95_ms": 94.33102869994912,
+      "round_p95_ms": [
+        90.53262695002218,
+        94.33102869994912,
+        90.84256100005632
+      ],
+      "throughput_texts_per_s": 90.09659517248126,
+      "n_calls": 30,
+      "n_texts": 240
+    },
+    {
+      "arm": "Qwen1024",
+      "device": "gpu",
+      "batch_size": 32,
+      "batch_wall_latency_ms_mean": 109.47907483333854,
+      "p50_ms": 103.67774799993867,
+      "p95_ms": 145.4954145000044,
+      "p99_ms": 160.16936521002492,
+      "max_round_p95_ms": 159.91007705002005,
+      "round_p95_ms": [
+        159.91007705002005,
+        128.92100360000995,
+        109.12852049996786
+      ],
+      "throughput_texts_per_s": 292.2932994155644,
+      "n_calls": 30,
+      "n_texts": 960
+    },
+    {
+      "arm": "Qwen384",
+      "device": "gpu",
+      "batch_size": 1,
+      "batch_wall_latency_ms_mean": 101.8791395033326,
+      "p50_ms": 101.07939099998475,
+      "p95_ms": 107.55563840001228,
+      "p99_ms": 133.87715772007812,
+      "max_round_p95_ms": 109.29385564999166,
+      "round_p95_ms": [
+        105.31610010002053,
+        109.29385564999166,
+        106.17958675001658
+      ],
+      "throughput_texts_per_s": 9.815552083331925,
+      "n_calls": 600,
+      "n_texts": 600
+    },
+    {
+      "arm": "Qwen384",
+      "device": "gpu",
+      "batch_size": 8,
+      "batch_wall_latency_ms_mean": 85.18731616666362,
+      "p50_ms": 84.84315500004413,
+      "p95_ms": 88.4683520500289,
+      "p99_ms": 89.5507824699439,
+      "max_round_p95_ms": 88.62777339995773,
+      "round_p95_ms": [
+        87.00322219997645,
+        88.62777339995773,
+        88.13814655001693
+      ],
+      "throughput_texts_per_s": 93.91069422058682,
+      "n_calls": 30,
+      "n_texts": 240
+    },
+    {
+      "arm": "Qwen384",
+      "device": "gpu",
+      "batch_size": 32,
+      "batch_wall_latency_ms_mean": 107.004010466657,
+      "p50_ms": 101.45968149996065,
+      "p95_ms": 145.35273719997966,
+      "p99_ms": 160.52323009996996,
+      "max_round_p95_ms": 160.47892449997505,
+      "round_p95_ms": [
+        160.47892449997505,
+        126.31307069996183,
+        106.7305704499745
+      ],
+      "throughput_texts_per_s": 299.05421171079723,
+      "n_calls": 30,
+      "n_texts": 960
+    }
+  ],
+  "round_orders": {
+    "0": {
+      "order_letters": "ABC",
+      "order": [
+        "MiniLM384",
+        "Qwen1024",
+        "Qwen384"
+      ]
+    },
+    "1": {
+      "order_letters": "BCA",
+      "order": [
+        "Qwen1024",
+        "Qwen384",
+        "MiniLM384"
+      ]
+    },
+    "2": {
+      "order_letters": "CAB",
+      "order": [
+        "Qwen384",
+        "MiniLM384",
+        "Qwen1024"
+      ]
+    }
+  },
+  "gpu_peak_reserved_gib_all_models_resident": 1.51171875,
+  "gpu_peak_allocated_gib": 1.4042859077453613,
+  "gpu_interactive_gate": [
+    {
+      "arm": "MiniLM384",
+      "max_round_p95_ms": 22.75430620003362,
+      "p95_le_100ms": true,
+      "peak_reserved_gib_all_arms": 1.51171875
+    },
+    {
+      "arm": "Qwen1024",
+      "max_round_p95_ms": 106.43634170005498,
+      "p95_le_100ms": false,
+      "peak_reserved_gib_all_arms": 1.51171875
+    },
+    {
+      "arm": "Qwen384",
+      "max_round_p95_ms": 109.29385564999166,
+      "p95_le_100ms": false,
+      "peak_reserved_gib_all_arms": 1.51171875
+    }
+  ],
+  "cost_formula_illustrations": [
+    {
+      "arm": "MiniLM384",
+      "batch1_throughput_qps": 47.195905120409535,
+      "busy_cost_per_1000_usd_at_0.50_per_hour": 0.002942816512037342,
+      "busy_cost_per_1000_usd_at_1.00_per_hour": 0.005885633024074684,
+      "busy_cost_per_1000_usd_at_2.00_per_hour": 0.011771266048149367
+    },
+    {
+      "arm": "Qwen1024",
+      "batch1_throughput_qps": 9.870495547018635,
+      "busy_cost_per_1000_usd_at_0.50_per_hour": 0.014071116108333592,
+      "busy_cost_per_1000_usd_at_1.00_per_hour": 0.028142232216667184,
+      "busy_cost_per_1000_usd_at_2.00_per_hour": 0.05628446443333437
+    },
+    {
+      "arm": "Qwen384",
+      "batch1_throughput_qps": 9.815552083331925,
+      "busy_cost_per_1000_usd_at_0.50_per_hour": 0.01414988048657397,
+      "busy_cost_per_1000_usd_at_1.00_per_hour": 0.02829976097314794,
+      "busy_cost_per_1000_usd_at_2.00_per_hour": 0.05659952194629588
+    }
+  ],
+  "hourly_rate_usd": null,
+  "price_source": null,
+  "cpu_status": "not run in this GPU FP16 pass",
+  "qwen_load_seconds_including_download": 11.686198949813843,
+  "script_elapsed_seconds": 328.8527760505676
+}

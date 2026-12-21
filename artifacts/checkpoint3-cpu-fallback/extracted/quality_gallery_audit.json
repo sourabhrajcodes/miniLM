@@ -1,0 +1,34 @@
+{
+  "latency_gallery": {
+    "source": "checkpoint1 fresh validation gallery",
+    "selection": "seed 1729 shuffle: first 5000 captions documents, next 1000 distinct captions queries",
+    "documents": 5000,
+    "queries": 1000,
+    "used_for": "latency and throughput only"
+  },
+  "quality_gallery": {
+    "source": "checkpoint1 fresh confirmation gallery",
+    "n_image_groups": 2000,
+    "n_captions_queries": 9997,
+    "self_excluded": true,
+    "relevance": "all other captions in same image group",
+    "averaging": "macro over the 2000 image groups (equal weight per image); not unweighted per caption",
+    "zero_relevant_queries": 0,
+    "reason_zero_relevant_queries": 0,
+    "why": "every selected group has at least two captions; all captions in each group are in the gallery",
+    "note": "0.469975 is a group-macro score on this quality gallery, not Hit@1 over the 1000-query latency pool. Values similar to checkpoint1 because same gallery; CPU vs GPU ranking/order gives slight shifts (~0.01pp)."
+  },
+  "int8": {
+    "same_session_both_roles": true,
+    "roles": [
+      "timing document index",
+      "latency query embeddings",
+      "quality gallery all 9997 captions"
+    ],
+    "does_not_mix_fp32_docs_with_int8_queries": true
+  },
+  "quality_result_metadata": {
+    "n_images": 2000,
+    "n_queries": 9997
+  }
+}

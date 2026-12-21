@@ -1,0 +1,86 @@
+# Checkpoint 2 matched timing configuration — proposed before measurement
+# Sources: ChatGPT sprint plan (2026-12-21), kit/timing.md, checkpoint-1 frozen decision.
+run_date: "2026-12-21"
+purpose: "Matched MiniLM-384 vs Qwen-1024 vs Qwen-384 latency/cost comparison; separate from quality confirmation"
+random_seed: 1729
+
+hardware:
+  gpu: "same single Colab Tesla T4 runtime"
+  cpu_threads: 2
+  cpu_fallback: "available CPU allocation, reported"
+  gpu_precision: float16
+  cpu_precision: float32
+  tokenizer_parallelism: false
+
+models:
+  minilm:
+    backbone: "sentence-transformers/all-MiniLM-L6-v2"
+    revision: "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    checkpoint: "contrastive-only seed 42 (must be reproduced deterministically and saved before timing)"
+    pooled_dim: 384
+    pooling: "mean over attention mask, then L2 in FP32"
+    max_length: 128
+  qwen_1024:
+    name: "Qwen/Qwen3-Embedding-0.6B"
+    revision: "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+    pooled_dim: 1024
+    pooling: "last nonpadding token, left padding; L2 in FP32"
+    max_length: 128
+  qwen_384:
+    base: "qwen_1024"
+    pooled_dim: 384
+    pooling: "first 384 coordinates after complete forward, then L2 in FP32"
+    must_time_full_forward: true
+
+data:
+  source: "fresh validation split from checkpoint 1; previously unused groups"
+  selection: "seed-shuffle fresh validation caption IDs; first 5000 documents, next 600 queries"
+  documents: 5000
+  queries: 600
+  truncation: "report fraction clipped per native tokenizer"
+  instruction: "none (symmetric timing)"
+
+workload:
+  gpu_batch_sizes: [1, 8, 32]
+  cpu_batch_sizes: [1, 8, 32]
+  warmup_batches_per_arm_per_device_per_round: 20
+  rounds: 3
+  arm_order: ["ABC", "BCA", "CAB"]
+  single_query_calls_per_round: 200
+  batched_batches_per_size_per_round: 10
+  retrieval: "exact FP32 normalized inner product on CPU; stable descending score, ascending ID ties"
+  latency_scope: "tokenization, device transfer, forward, pooling, normalization, CPU scoring, sorting, five IDs returned"
+  sync_scope: "CUDA synchronize before and after timing"
+  exclude_from_timing: [download, tokenizer/model load]
+  cold_load: "report separately"
+
+rebuild:
+  gpu_batch_size: 32
+  rebuilds: 3
+  docs: 5000
+  include: [text encoding, index serialization, IDs]
+  cpu_rebuild: "500 documents once; label extrapolation"
+
+report:
+  latency_percentiles: [50, 95, 99]
+  throughput: "texts / second"
+  memory: [peak_process_rss, peak_cuda_allocated, peak_cuda_reserved]
+  storage: [index_bytes_with_ids, index_bytes_without_ids_metadata]
+  cost:
+    busy_cost_formula: "hourly_rate * 1000 / (3600 * sustained_queries_per_second)"
+    also_report_actual_session_time_including_idle: true
+
+gates:
+  gpu_interactive_p95_ms_max: 100
+  cpu_fallback_p95_ms_max: 250
+  gpu_peak_reserved_gib_max: 12
+  cpu_peak_rss_gib_max: 8
+  gpu_index_build_5000_docs_seconds_max: 120
+  failed_requests: 0
+
+notes:
+  - "Gates are proposed engineering budgets frozen before measurement, never observed results."
+  - "Do not extrapolate Colab CPU numbers to an editor workstation."
+  - "Qwen-384 still pays the full 1024-d encoder cost; only storage shrinks."
+  - "No seed selection by quality score; seed 42 is the first seed in the original manifest."
+  - "COCO hybrid thresholds are descriptive and must be frozen before the run; domain thresholds require human-judged locked data."

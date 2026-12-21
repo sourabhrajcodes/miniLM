@@ -1,0 +1,22 @@
+{
+  "config": "qwen3-embedding-0.6b_fp32_cpu_batch1_probe",
+  "threads": 4,
+  "gpu_used": false,
+  "load_seconds": 11.072269916534424,
+  "index_docs": 128,
+  "index_seconds": 40.80683928399998,
+  "warmup_calls": 20,
+  "measured_calls": 1000,
+  "distinct_queries": 1000,
+  "p50_ms": 444.4493044999831,
+  "p95_ms": 556.884552950001,
+  "p99_ms": 609.7957965800686,
+  "mean_ms": 439.38412109990002,
+  "min_ms": 309.539750001127,
+  "max_ms": 1024.584619000052,
+  "throughput_qps": 2.2759129244333436,
+  "continuation_seconds": 131.0017340183258,
+  "scope": "batch-one only, small 128-document real index; not directly comparable to the 5,000-doc MiniLM table. Load/index build excluded from query latency; exact top-5 search over 128 docs included.",
+  "note": "First 700 measured in the first cell before a soft 300-second cap; remaining queries 700-999 measured immediately in this same live kernel/process. Combined: 1,000 distinct batch-one calls after 20 warmups.",
+  "provenance": "Values captured from the Kaggle notebook's printed JSON after the continuation cell completed; the Kaggle working file is /kaggle/working/qwen_cpu_batch1_probe.json (same JSON dumped by the probe). If a digit differs, the Kaggle file is authoritative."
+}

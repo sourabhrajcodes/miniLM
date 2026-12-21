@@ -1,0 +1,61 @@
+{
+  "config": "pretrained_minilm_fp32",
+  "threads": 4,
+  "load_seconds": 7.497772455215454,
+  "index_build_seconds": 13.941362142562866,
+  "peak_rss_gib": 1.0046615600585938,
+  "quality": {
+    "r@1": 0.46079166666666643,
+    "r@5": 0.6869749999999967,
+    "mrr": 0.5659630574198841,
+    "n_images": 2000,
+    "n_queries": 9997,
+    "encode_seconds": 37.642030000686646
+  },
+  "batches": [
+    {
+      "batch_size": 1,
+      "measurement_calls": 1000,
+      "measured_query_instances": 1000,
+      "batch_p50_ms": 94.96836100004202,
+      "batch_p95_ms": 145.06037880008762,
+      "batch_p99_ms": 151.23053359998153,
+      "mean_call_ms": 92.6323695150031,
+      "throughput_queries_per_s": 10.795362412034986,
+      "warmup_batches": 20,
+      "total_query_instances_all_including_warmup": 1020
+    },
+    {
+      "batch_size": 8,
+      "measurement_calls": 125,
+      "measured_query_instances": 1000,
+      "batch_p50_ms": 153.18849900006626,
+      "batch_p95_ms": 164.34223080007087,
+      "batch_p99_ms": 170.49329991994458,
+      "mean_call_ms": 146.1967986799964,
+      "throughput_queries_per_s": 54.72076045598536,
+      "warmup_batches": 20,
+      "total_query_instances_all_including_warmup": 1160
+    },
+    {
+      "batch_size": 32,
+      "measurement_calls": 32,
+      "measured_query_instances": 1000,
+      "batch_p50_ms": 193.88529749994632,
+      "batch_p95_ms": 251.20119759998258,
+      "batch_p99_ms": 271.83327276002046,
+      "mean_call_ms": 200.67181621874397,
+      "throughput_queries_per_s": 155.72690071203462,
+      "warmup_batches": 20,
+      "total_query_instances_all_including_warmup": 1640
+    }
+  ],
+  "embedding_dim": 384,
+  "docs": 5000,
+  "queries": 1000,
+  "hostname": "8dde967941ae",
+  "python": "3.13.16",
+  "peak_rss_gib_first_run_ru_maxrss_inherited_invalid": 2.5090675354003906,
+  "peak_rss_source": "parent-sampled /proc/<pid>/status VmHWM after exec; child ru_maxrss was invalid due inherited parent high-water",
+  "memory_recheck_seconds": 154.4257116317749
+}

@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "full_state_file": "minilm_seed42_encoder_state_dict.pt",
+  "full_state_sha256": "d9cbbdb3a3257a6b04d2700ab1dff8f1f68109f8f8abce9aa91f320f9112ac9b",
+  "full_state_bytes": 90889622,
+  "top2_state_file": "minilm_seed42_top2_state_dict.pt",
+  "top2_state_parameter_count": 3548928,
+  "tokenizer_dir": "minilm_tokenizer",
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "layer_prefixes": [
+    "backbone.encoder.layer.4.",
+    "backbone.encoder.layer.5."
+  ],
+  "reload_max_abs_embedding_diff": 0.0,
+  "expected_seed42_fresh": {
+    "r@1": 0.470075,
+    "r@5": 0.6988916666666668,
+    "mrr": 0.5760762610970517
+  },
+  "observed_seed42_fresh": {
+    "r@1": 0.4700749999999999,
+    "r@5": 0.6988916666666668,
+    "mrr": 0.5760762610970517
+  }
+}

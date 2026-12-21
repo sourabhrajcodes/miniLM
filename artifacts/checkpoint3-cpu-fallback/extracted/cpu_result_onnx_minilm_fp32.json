@@ -1,0 +1,61 @@
+{
+  "config": "onnx_minilm_fp32",
+  "threads": 4,
+  "load_seconds": 7.247462511062622,
+  "index_build_seconds": 13.712854385375977,
+  "peak_rss_gib": 0.9865684509277344,
+  "quality": {
+    "r@1": 0.4699750000000003,
+    "r@5": 0.6987916666666633,
+    "mrr": 0.5760396128552674,
+    "n_images": 2000,
+    "n_queries": 9997,
+    "encode_seconds": 37.59218764305115
+  },
+  "batches": [
+    {
+      "batch_size": 1,
+      "measurement_calls": 1000,
+      "measured_query_instances": 1000,
+      "batch_p50_ms": 17.911749500001406,
+      "batch_p95_ms": 24.07693529995072,
+      "batch_p99_ms": 30.143305979988774,
+      "mean_call_ms": 16.875336867995653,
+      "throughput_queries_per_s": 59.25807631707288,
+      "warmup_batches": 20,
+      "total_query_instances_all_including_warmup": 1020
+    },
+    {
+      "batch_size": 8,
+      "measurement_calls": 125,
+      "measured_query_instances": 1000,
+      "batch_p50_ms": 91.84711399984735,
+      "batch_p95_ms": 129.68716280006447,
+      "batch_p99_ms": 155.05397120008644,
+      "mean_call_ms": 96.77961274400332,
+      "throughput_queries_per_s": 82.66203772855764,
+      "warmup_batches": 20,
+      "total_query_instances_all_including_warmup": 1160
+    },
+    {
+      "batch_size": 32,
+      "measurement_calls": 32,
+      "measured_query_instances": 1000,
+      "batch_p50_ms": 189.51881199996023,
+      "batch_p95_ms": 244.78288034996467,
+      "batch_p99_ms": 254.2432786200402,
+      "mean_call_ms": 188.3569972500183,
+      "throughput_queries_per_s": 165.9083573015335,
+      "warmup_batches": 20,
+      "total_query_instances_all_including_warmup": 1640
+    }
+  ],
+  "embedding_dim": 384,
+  "docs": 5000,
+  "queries": 1000,
+  "hostname": "8dde967941ae",
+  "python": "3.13.16",
+  "peak_rss_gib_first_run_ru_maxrss_inherited_invalid": 2.5090675354003906,
+  "peak_rss_source": "parent-sampled /proc/<pid>/status VmHWM after exec; child ru_maxrss was invalid due inherited parent high-water",
+  "memory_recheck_seconds": 61.23549008369446
+}
