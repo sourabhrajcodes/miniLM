@@ -63,3 +63,5 @@ The first application is searching captioned footage. Other possible uses includ
 | [retrieval-sprint](retrieval-sprint/) | Evaluation rules, empty templates and private pilot procedure |
 
 **Scope.** Research prototype. No trained weights or customer records are bundled. The original encoder and COCO data are fetched from their upstream repositories. Check upstream terms before reuse. Keep real editor material outside Git. The app still needs end-to-end validation with the exported model and human evaluation.
+
+[Explore the research decisions and proposed experiments](docs/research-notes.md)
