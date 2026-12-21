@@ -175,17 +175,19 @@ The current result is a candidate runtime and a partially tested prototype. Ther
 
 **Release decision.** Proceed with integration testing. Start the pilot once written authorization is in place. Defer production rollout until API behavior, target-device latency and human judgments are documented. A caption benchmark cannot establish how much editing time the system saves.
 
-## Long-term goal · A local generative assistant
+## How MiniLM could support a local assistant
 
-**My goal is to build a production-grade language model that runs locally on a GPU or CPU and aspires to the capabilities I associate with “GPT 6.3 Astra.”** This is the project owner's ambition. The name expresses a target, with no independently verified specification or head-to-head result in this study.
+MiniLM ranks text. A separate generative language model would read those results and write replies. Fine-tuning the encoder alone cannot give it ChatGPT-like conversation or reasoning. The following steps describe what the combined system could do and how to test it.
 
-**What MiniLM can contribute.** The encoder maps text to 384 numbers. It can retrieve relevant captions, passages or project notes for a separate language model to use as evidence. An editor could ask for sunset footage, review matching descriptions and open the referenced clips. Searching footage directly would require time-aligned transcripts, captions or a visual encoder.
+**1. Find the right moment.** Index time-stamped captions and transcripts. A search for “a child running by the sea” could find “a kid jogs on a beach.” Ask editors to verify the clip and timestamp. Details missing from the text would require visual analysis of the footage.
 
-**What is missing.** MiniLM does not generate answers, reason through a conversation or understand raw video on its own. The measured 24.08 ms CPU p95 covers retrieval only. A local assistant needs a generative model, a way to select and cite evidence, and independent tests for accuracy, privacy and speed.
+**2. Answer with evidence.** Give a local generator the highest-ranked passages and their source IDs. Compare its answers with and without retrieval. Check whether each citation supports the claim and whether the assistant acknowledges missing evidence on unanswerable questions.
 
-**Proposed experiment.** Compare a local generator alone, the same generator with MiniLM retrieval, and search alone on held-out tasks. Include unanswerable questions. Have reviewers score correctness, evidence support and appropriate abstention. Track time saved against the current workflow.
+**3. Handle follow-ups.** Keep the selected scene in conversation history and run another search when the editor asks “Was there an earlier take?” Test whether the assistant respects corrections and drops stale context when the user changes topics.
 
-**Production criteria.** Run CPU-only and GPU tests separately on named devices. Record peak RAM and VRAM, time to first token, tokens per second, p95 end-to-end latency, concurrent load and offline behavior. Set acceptance thresholds before testing. Verify data isolation, failure recovery and rollback before rollout. No generative performance or capability parity has been established.
+**4. Run locally under load.** Test CPU-only and GPU configurations separately with the network disconnected. Measure peak RAM and VRAM, time to first token, generation speed and end-to-end p95 under concurrent use. The measured 24.08 ms CPU p95 covers retrieval alone. Check data isolation and recovery after a restart.
+
+**5. Define what matching ChatGPT would mean.** Choose a specific reference version, unseen tasks and an acceptable score gap before testing. Give both systems equivalent source access. Have reviewers blindly score correctness, citations and time to a usable result. Report uncertainty. Matching one editing workflow would leave broader reasoning, writing and coding untested. No such comparison has been run.
 
 ## Evidence index
 
@@ -200,7 +202,3 @@ This review uses saved experiment reports and test records. No models were retra
 - [checkpoint3-cpu-fallback](../artifacts/checkpoint3-cpu-fallback/extracted/summary.md)
 - [Prototype tests](../search-prototype/TEST_RESULTS.md)
 - [Pilot playbook](../retrieval-sprint/DOMAIN_PILOT_PLAYBOOK.md)
-
-
-
-

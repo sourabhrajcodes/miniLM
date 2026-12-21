@@ -40,13 +40,23 @@ Fresh COCO gallery, 9,997 captions. R@1 means the first result describes the sam
 
 Qwen here is an embedding model. These results measure retrieval and cannot establish chatbot intelligence, reasoning ability or text generation speed.
 
-## Where this could go
+## How MiniLM could power a ChatGPT-like local assistant
 
 ![A future local pipeline would retrieve evidence with MiniLM, generate an answer with another model and verify its citations. Only retrieval has been benchmarked.](docs/visuals/roadmap.png)
 
-**My long-term goal is to build a production-grade language model that runs locally on a GPU or CPU and aspires to the capabilities I associate with “GPT 6.3 Astra.”** This is an ambition. No capability parity has been tested or established.
+MiniLM can help a local assistant answer questions about your files. It finds relevant text. A separate generative model writes the answer. More retrieval training alone cannot turn this encoder into a chatbot.
 
-The first application is searching captioned footage. Other possible uses include finding passages in local documents or retrieving evidence for a separate generative model. Raw video needs its own transcription, captioning or visual processing. The next experiment should compare a local generator with and without retrieval on the same questions, measuring correctness, citations, memory and response time. [Read the evaluation plan](reports/MiniLM-report.md#long-term-goal--a-local-generative-assistant).
+| If the system adds… | It could… | How to test it |
+|---|---|---|
+| Time-stamped captions and transcripts | Find the moment a speaker discusses a topic, even when the wording differs | Ask editors to verify the clip and timestamp |
+| A local language model that reads MiniLM’s top results | Answer questions and link each claim to a source | Compare the same generator with and without retrieval |
+| Conversation history and a fresh search for each follow-up | Handle “Show me the earlier take” without losing track of the scene | Test follow-ups, corrections and topic changes |
+| Source checks and a way to decline unsupported requests | Flag missing evidence instead of inventing a clip | Include questions with no matching footage |
+| A runtime tuned for a specific CPU or GPU | Run privately on a local machine | Disconnect the network and measure memory, time to first token and full response time |
+
+**Could it match ChatGPT on a specific task?** Test both systems on the same unseen questions with the same source access. Have editors score answers without knowing which system produced them. A comparable score on clip search would support a claim about clip search alone. General reasoning, writing and coding require separate evaluations.
+
+[Read the evaluation plan](reports/MiniLM-report.md#how-minilm-could-support-a-local-assistant).
 
 ## Repository map
 

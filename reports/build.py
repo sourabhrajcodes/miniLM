@@ -69,7 +69,7 @@ for j,(a,b) in enumerate([('−6.41 pp','JEPA vs. pretrained'),('+1.46 pp','Cont
 y=330
 bars('First-result accuracy on the original caption gallery',[('Pretrained MiniLM','45.79',G),('JEPA, three epochs','39.38',R),('Contrastive training','47.25',T)],50,'%')
 body(4);label('Recommendation');body(3)
-label('Reading guide');para('02  Milestone register     /     03–07  Training and GPU results     /     08–09  CPU benchmarks<br/>10  Memory correction     /     11  Integration and editor pilot     /     12  Release and evidence     /     13  Local AI vision')
+label('Reading guide');para('02  Milestone register     /     03–07  Training and GPU results     /     08–09  CPU benchmarks<br/>10  Memory correction     /     11  Integration and editor pilot     /     12  Release and evidence     /     13  Local AI tests')
 end('COCO caption retrieval    /    13 milestones    /    Saved experiment results')
 page('OVERVIEW','Project milestones','All eight original experiments are complete. The outcomes below distinguish a finished test from a passed target.')
 table(0,[164,139,213],25,8.6);label('Evaluation design');body(8,9);end('Sources 01–09    /    Evidence index on page 12')
@@ -108,11 +108,9 @@ body(59,60,61,62);label('Evidence index   /   Local research archive')
 para('Entries 01–07 refer to the extracted summary.md files under research line / artifacts. The last two entries are the prototype test record and pilot plan. This review uses saved measurements.',9.6)
 for j,s in enumerate(p[-9:]):
  txt(42,y+10,'%02d'%(j+1),9,T,True);txt(74,y+10,s.split('[')[1].split(']')[0] if j<7 else s.split('line/')[-1][:-1],9.4,N);y+=16
-end('MiniLM    /    Research and engineering review');page('VISION    /    NEXT RESEARCH PHASE','A local generative assistant','The long-term objective extends beyond caption retrieval. The immediate question is whether better evidence improves real answers on local hardware.')
+end('MiniLM    /    Research and engineering review');page('PROPOSED TESTS    /    LOCAL AI','From search to conversation','Could a local assistant match ChatGPT on a specific editing task? The answer depends on how well it retrieves evidence, writes replies and handles follow-ups.')
 body(64)
-flow([('TODAY','Retrieve','MiniLM ranks text'),('NEXT EXPERIMENT','Generate','Local model cites evidence'),('FUTURE VALIDATION','Deploy','Test CPU and GPU separately')])
-body(65,66,67,68)
-end('Project owner vision    /    Proposed evaluation, no generative benchmark results')
+flow([('MEASURED','Retrieve','MiniLM ranks text'),('PROPOSED','Generate','Local model cites evidence'),('PROPOSED','Compare','Blind review by editors')])
+body(65,66,67,68,69)
+end('Proposed evaluation    /    Only retrieval has been benchmarked')
 c.save()
-
-
