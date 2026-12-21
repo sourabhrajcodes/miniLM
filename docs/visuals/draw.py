@@ -48,3 +48,25 @@ for j,(a,b,e) in enumerate([('01   /   INPUT','Ask','Local query'),('02   /   TE
     text(x+14,167,a,16,mint,True,x+225);text(x+14,201,b,26,white,True,x+225);text(x+14,244,e,20,grey,False,x+225)
 text(42,312,'CPU and GPU retrieval were benchmarked. Local answer generation remains untested.',21,grey)
 save('roadmap')
+
+# Local CPU comparison. Read every plotted value from the recorded benchmark.
+import json
+bench=json.loads((out.parents[1]/'artifacts/snapdragon/comparison.json').read_text())
+start(860)
+text(42,35,'LOCAL CPU    /    SNAPDRAGON X    /    FOUR THREADS',18,mint,True)
+text(42,82,'Same top five on all 9,997 queries',40,white,True)
+for j,(metric,title,unit,limit,prec) in enumerate([
+ ('p95','Search latency at p95   ·   lower is better',' ms',24,2),
+ ('qps','Queries per second   ·   higher is better','',220,1),
+ ('peak_mib','Peak working set   ·   lower is better',' MiB',620,1)]):
+ y=166+j*208
+ text(42,y,title,25,white,True)
+ for i,(k,name,color) in enumerate([('torch','PyTorch x64',grey),('ort','ONNX x64','#80B9F3'),('native','ONNX ARM64',mint)]):
+    h=y+52+43*i
+    v=bench[k][metric]
+    text(42,h,name,21)
+    rect(249,h,590,19,'#253E55')
+    rect(249,h,round(v/limit*590),19,color)
+    text(861,h,f'{v:.{prec}f}'+unit,21,color,True)
+text(42,796,'1,000 timed searches   /   5,000 indexed captions   /   x64 runs used Windows emulation',20,grey)
+save('snapdragon')

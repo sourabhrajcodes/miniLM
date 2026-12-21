@@ -32,7 +32,7 @@ def page(k,title,sub):
  c.bookmarkPage(k);c.addOutlineEntry(title,k)
 def end(src):
  print(c.getPageNumber(),round(y))
- box(42,793,516,1,L);txt(42,811,src,8.3,G);txt(558,811,'%02d   /   13'%c.getPageNumber(),9,T,True,True);c.showPage()
+ box(42,793,516,1,L);txt(42,811,src,8.3,G);txt(558,811,'%02d   /   14'%c.getPageNumber(),9,T,True,True);c.showPage()
 def label(s):
  global y
  y+=15;txt(42,y,s,12,T,True);y+=10
@@ -69,7 +69,7 @@ for j,(a,b) in enumerate([('−6.41 pp','JEPA vs. pretrained'),('+1.46 pp','Cont
 y=330
 bars('First-result accuracy on the original caption gallery',[('Pretrained MiniLM','45.79',G),('JEPA, three epochs','39.38',R),('Contrastive training','47.25',T)],50,'%')
 body(4);label('Recommendation');body(3)
-label('Reading guide');para('02  Milestone register     /     03–07  Training and GPU results     /     08–09  CPU benchmarks<br/>10  Memory correction     /     11  Integration and editor pilot     /     12  Release and evidence     /     13  Local AI tests')
+label('Reading guide');para('02  Milestone register     /     03–07  Training and GPU results     /     08–09  CPU benchmarks<br/>10  Memory correction     /     11  Integration and editor pilot     /     12  Release and evidence     /     13  Local AI tests     /     14  Snapdragon results')
 end('COCO caption retrieval    /    13 milestones    /    Saved experiment results')
 page('OVERVIEW','Project milestones','All eight original experiments are complete. The outcomes below distinguish a finished test from a passed target.')
 table(0,[164,139,213],25,8.6);label('Evaluation design');body(8,9);end('Sources 01–09    /    Evidence index on page 12')
@@ -105,12 +105,22 @@ body(52,53);label('12   /   Proposed pilot design');flow([('PARTICIPANTS','2 edi
 page('13    /    RELEASE','What remains before rollout','The next decision depends on API verification, target-device performance and editor judgments. Production outcomes remain unmeasured.')
 flow([('01   /   INTEGRATION','Partial','Run the real model'),('02   /   PILOT','Pending','Obtain written approval'),('03   /   ROLLOUT','Pending','Validate and rehearse rollback')])
 body(59,60,61,62);label('Evidence index   /   Local research archive')
-para('Entries 01–07 refer to the extracted summary.md files under research line / artifacts. The last two entries are the prototype test record and pilot plan. This review uses saved measurements.',9.6)
+para('Entries 01–07 refer to the extracted summary.md files under artifacts. The last two entries are the prototype test record and pilot plan. This review uses saved measurements.',9.6)
 for j,s in enumerate(p[-9:]):
- txt(42,y+10,'%02d'%(j+1),9,T,True);txt(74,y+10,s.split('[')[1].split(']')[0] if j<7 else s.split('line/')[-1][:-1],9.4,N);y+=16
+ txt(42,y+10,'%02d'%(j+1),9,T,True);txt(74,y+10,s.split('[')[1].split(']')[0] if j<7 else s.split('](')[-1][:-1],9.4,N);y+=16
 end('MiniLM    /    Research and engineering review');page('PROPOSED TESTS    /    LOCAL AI','From search to conversation','Could a local assistant match ChatGPT on a specific editing task? The answer depends on how well it retrieves evidence, writes replies and handles follow-ups.')
 body(64)
 flow([('MEASURED','Retrieve','MiniLM ranks text'),('PROPOSED','Generate','Local model cites evidence'),('PROPOSED','Compare','Blind review by editors')])
 body(65,66,67,68,69)
 end('Proposed evaluation    /    Only retrieval has been benchmarked')
+import json
+local=json.loads(pathlib.Path('../artifacts/snapdragon/comparison.json').read_text())
+page('LOCAL CPU    /    SNAPDRAGON X','Faster search, identical top five','The trained seed-42 model returned the same five captions in the same order on all 9,997 evaluation queries. Native ONNX handled 3.87 times as many queries per second as PyTorch x64.')
+for metric,title,maximum,unit,digits in [('p95','Single-query p95   /   Lower is better',24,' ms',2),('qps','Queries per second   /   Higher is better',220,'',1),('peak_mib','Peak working set   /   Lower is better',620,' MiB',1)]:
+ rows=[(name,f'{local[key][metric]:.{digits}f}',color) for key,name,color in [('torch','PyTorch x64',G),('ort','ONNX FP32 x64','#32649D'),('native','ONNX FP32 ARM64',T)]]
+ bars(title,rows,maximum,unit)
+para('<b>What changed.</b> Both x64 runtimes used Windows emulation. Switching to ONNX within x64 reduced p95 by 64.6%. Native ARM64 also changed runtime version. Compared with PyTorch x64, peak memory fell 55.2%. At p99, x64 ONNX was slightly faster than native ONNX (9.31 vs. 9.88 ms).',10)
+para('<b>Quality.</b> All three CPU runs scored 46.9975% R@1, 69.8792% R@5 and 0.576040 MRR on 2,000 image groups. The full T4 training run reproduced the archived seed-42 scores. CPU and GPU scores differ slightly.',10)
+para('<b>Method.</b> Each backend ran in a fresh process with four inference threads. After 20 warm-ups, 1,000 individual queries searched 5,000 indexed captions. Timing included tokenization and ranking. Peak memory included loading and indexing. This single laptop run excludes startup from latency and cannot predict production load.',10)
+end('Sources    /    artifacts/snapdragon/comparison.json    +    artifacts/full-t4/metrics.json')
 c.save()

@@ -1,0 +1,4 @@
+models/seed-42/*.json -text
+models/seed-42/backbone/*.json -text
+*.safetensors binary
+*.onnx binary

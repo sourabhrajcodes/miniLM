@@ -1,4 +1,4 @@
-<meta charset=utf-8><meta name=viewport content='width=device-width, initial-scale=1'><title>MiniLM | Failure and growth report</title><style>body{max-width:850px;margin:5% auto;padding:0 4%;font:17px/1.58 'Segoe UI',sans-serif;color:#203449}h1{font-size:2.35em;letter-spacing:-.04em;line-height:1.1;border-top:7px solid #08776c;padding-top:.6em}h2,a{color:#06695e}h2{margin-top:1.7em;break-after:avoid}table{width:100%;border-collapse:collapse;font-size:90%;break-inside:avoid}th,td{padding:.5em;border-bottom:1px solid #cddddd}th{background:#19364a;color:white}tr:nth-child(even){background:#edf6f5}li{margin-bottom:.6em}@media print{body{font-size:10pt;margin:0;padding:0}p,li{break-inside:avoid}}@media(max-width:650px){table{display:block;overflow:auto}}h2{break-after:avoid}tr{break-inside:avoid} @media print{thead{display:table-header-group}table{break-inside:auto}}</style><h1 id="minilm-failure-and-growth-report">MiniLM failure and growth report</h1>
+<meta charset=utf-8><meta name=viewport content='width=device-width, initial-scale=1'><title>MiniLM | Failure and growth report</title><style>body{max-width:850px;margin:5% auto;padding:0 4%;font:17px/1.58 'Segoe UI',sans-serif;color:#203449}h1{font-size:2.35em;letter-spacing:-.04em;line-height:1.1;border-top:7px solid #08776c;padding-top:.6em}h2,a{color:#06695e}h2{margin-top:1.7em;break-after:avoid}table{width:100%;border-collapse:collapse;font-size:90%;break-inside:avoid}th,td{padding:.5em;border-bottom:1px solid #cddddd}th{background:#19364a;color:white}tr:nth-child(even){background:#edf6f5}li{margin-bottom:.6em}@media print{body{font-size:10pt;margin:0;padding:0}p,li{break-inside:avoid}}@media(max-width:650px){table{display:block;overflow:auto}}h2{break-after:avoid}tr{break-inside:avoid} @media print{thead{display:table-header-group}table{break-inside:auto}}img{max-width:100%}</style><h1 id="minilm-failure-and-growth-report">MiniLM failure and growth report</h1>
 <p><strong>Research review · 21 December 2026 · COCO caption retrieval → video search pilot</strong></p>
 <h2 id="decision">Decision</h2>
 <p>Take <strong>contrastive MiniLM with ONNX Runtime FP32</strong> into a controlled editor pilot. Keep pretrained MiniLM as the comparison. The strongest engineering result was a drop in CPU p95 from <strong>143.17 to 24.08 ms</strong> with virtually identical retrieval scores. The accuracy improvement was smaller. Three training seeds evaluated on one fresh gallery averaged <strong>+0.95 percentage points</strong>, just below the predefined +1.00 pp target. Production readiness remains open.</p>
@@ -361,6 +361,72 @@
 <p><strong>3. Handle follow-ups.</strong> Keep the selected scene in conversation history and run another search when the editor asks “Was there an earlier take?” Test whether the assistant respects corrections and drops stale context when the user changes topics.</p>
 <p><strong>4. Run locally under load.</strong> Test CPU-only and GPU configurations separately with the network disconnected. Measure peak RAM and VRAM, time to first token, generation speed and end-to-end p95 under concurrent use. The measured 24.08 ms CPU p95 covers retrieval alone. Check data isolation and recovery after a restart.</p>
 <p><strong>5. Define what matching ChatGPT would mean.</strong> Choose a specific reference version, unseen tasks and an acceptable score gap before testing. Give both systems equivalent source access. Have reviewers blindly score correctness, citations and time to a usable result. Report uncertainty. Matching one editing workflow would leave broader reasoning, writing and coding untested. No such comparison has been run.</p>
+<h2 id="local-benchmark-snapdragon-x-x1-26-100">Local benchmark · Snapdragon X X1-26-100</h2>
+<p>Input checkpoint minilm-full-15144c5c, seed 42. The ONNX graph uses FP32, opset 17, dynamic batch and sequence dimensions, masked mean pooling and L2 normalization. The tokenizer runs outside the graph. Each output has 384 components.</p>
+<h3 id="local-cpu-results">Local CPU results</h3>
+<p><img src="../docs/visuals/snapdragon.png" alt="CPU latency, throughput and memory" /></p>
+<table>
+<thead>
+<tr>
+<th>CPU runtime</th>
+<th style="text-align: right;">Median ms</th>
+<th style="text-align: right;">p95 ms</th>
+<th style="text-align: right;">p99 ms</th>
+<th style="text-align: right;">Queries/s</th>
+<th style="text-align: right;">Median MiB</th>
+<th style="text-align: right;">Peak MiB</th>
+<th style="text-align: right;">R@1</th>
+<th style="text-align: right;">R@5</th>
+<th style="text-align: right;">MRR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PyTorch x64 2.8.0+cpu</td>
+<td style="text-align: right;">18.276</td>
+<td style="text-align: right;">22.610</td>
+<td style="text-align: right;">26.975</td>
+<td style="text-align: right;">53.7</td>
+<td style="text-align: right;">571.7</td>
+<td style="text-align: right;">593.0</td>
+<td style="text-align: right;">46.9975%</td>
+<td style="text-align: right;">69.8792%</td>
+<td style="text-align: right;">0.576040</td>
+</tr>
+<tr>
+<td>ONNX x64 1.31.0</td>
+<td style="text-align: right;">5.818</td>
+<td style="text-align: right;">7.997</td>
+<td style="text-align: right;">9.313</td>
+<td style="text-align: right;">165.3</td>
+<td style="text-align: right;">276.0</td>
+<td style="text-align: right;">295.9</td>
+<td style="text-align: right;">46.9975%</td>
+<td style="text-align: right;">69.8792%</td>
+<td style="text-align: right;">0.576040</td>
+</tr>
+<tr>
+<td>ONNX ARM64 1.32.0</td>
+<td style="text-align: right;">4.431</td>
+<td style="text-align: right;">7.232</td>
+<td style="text-align: right;">9.885</td>
+<td style="text-align: right;">207.6</td>
+<td style="text-align: right;">245.3</td>
+<td style="text-align: right;">265.8</td>
+<td style="text-align: right;">46.9975%</td>
+<td style="text-align: right;">69.8792%</td>
+<td style="text-align: right;">0.576040</td>
+</tr>
+</tbody>
+</table>
+<p>ONNX x64 reduced p95 by 64.6% relative to PyTorch x64. Both ran under Windows x64 emulation with the same tokenizer and NumPy. Native ONNX changed architecture and library versions as well. Its 3.13× p95 speed ratio includes those changes.</p>
+<h3 id="accuracy-checks">Accuracy checks</h3>
+<p>The same 9,997 COCO captions from 2,000 held-out image groups were embedded independently by each runtime, in batches of 32 with a 64-token limit. Each caption searches all others. The query itself is excluded. Results are averaged within image groups first. The same NumPy ranking code scores every backend. Near ties can change individual results even when rounded metrics agree.</p>
+<p>Compared with PyTorch, x64 ONNX matched the first ID for 9,997 queries and the full ordered top five for 9,997. ARM64 matched the first ID for 9,997 queries and the full ordered top five for 9,997. The largest absolute differences in embedding components were 1.96e-07 and 2.46e-07, respectively.</p>
+<h3 id="timing-and-memory">Timing and memory</h3>
+<p>One sequential pass per backend in a fresh process, four inference threads, CPU only. The separate validation pool uses seed 1729, 5,000 indexed captions and the next 1,000 for individual queries. The first 20 queries also warmed the runtime. Measured time includes tokenization (128-token cap), encoding, exact dot products, stable sorting and top-five selection. It excludes startup, index construction, storage and network. Throughput is the reciprocal of mean latency. The p95 is the 95th percentile. Background load and power settings were uncontrolled.</p>
+<p>Median working set sampled every 25 queries. Peak is the Windows process high-water mark up through the last timed query, including imports, model load and indexing, before gallery evaluation. The PyTorch process includes Transformers. These are whole-process figures, not model-only allocations. One MiB is 1,048,576 bytes.</p>
+<p><a href="../artifacts/snapdragon/comparison.json">Local measurements</a> · <a href="../artifacts/full-t4/metrics.json">Full T4 training run</a></p>
 <h2 id="evidence-index">Evidence index</h2>
 <p>This review uses saved experiment reports and test records. No models were retrained. Links open the local source files.</p>
 <ul>

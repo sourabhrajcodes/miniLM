@@ -6,7 +6,36 @@ Find a clip by describing it in your own words. This project studies how a small
 
 ![Keyword search matches words, MiniLM ranks related captions, and a generative assistant writes new text. The examples are illustrative.](docs/visuals/compare.png)
 
-## Try a search
+## Run the trained model
+
+[Full T4 notebook](Train-MiniLM-Full-T4.ipynb) · [Trained SafeTensors weights](models/seed-42/backbone/model.safetensors) · [ONNX FP32 graph](models/seed-42/MiniLM-FP32.onnx) · [Tokenizer](models/seed-42/tokenizer.json) · [Model guide and checksums](models/seed-42/README.md)
+
+Open the notebook in Colab with a T4 GPU and select **Run all** to retrain. To search immediately with the published weights, run these commands from the repository root.
+
+```bash
+python -m pip install -r models/seed-42/requirements.txt
+python models/seed-42/search.py "A child running by the sea"
+```
+
+The [full training run](artifacts/full-t4/metrics.json) reproduced the archived seed-42 retrieval scores after 1,000 steps. On the T4 gallery, R@1 improved from 46.07% to 47.01% and R@5 from 68.68% to 69.89%.
+
+## Local CPU results on Snapdragon X
+
+Native ONNX FP32 served **207.6 queries/s**, up from 53.7 for PyTorch x64. Peak process memory fell **55.2%**. Every backend returned the same ordered top five for all 9,997 evaluation captions.
+
+![Three CPU backends compared on latency, throughput and peak memory](docs/visuals/snapdragon.png)
+
+| CPU runtime | Median | p95 | p99 | Queries/s | Peak working set |
+|---|---:|---:|---:|---:|---:|
+| PyTorch x64 | 18.28 ms | 22.61 ms | 26.98 ms | 53.7 | 593.0 MiB |
+| ONNX FP32 x64 | 5.82 ms | 8.00 ms | **9.31 ms** | 165.3 | 295.9 MiB |
+| ONNX FP32 ARM64 | **4.43 ms** | **7.23 ms** | 9.88 ms | **207.6** | **265.8 MiB** |
+
+**Matched comparison.** Both x64 runs used Windows emulation. Switching to ONNX within x64 cut p95 by 64.6%. The native result also reflects a change in architecture and runtime version. All three scored 46.9975% R@1, 69.8792% R@5 and 0.576040 MRR on CPU.
+
+Timing used 1,000 single queries against 5,000 indexed captions with four inference threads. It excluded startup and indexing. The earlier Xeon benchmark below used different hardware. [Local measurements](artifacts/snapdragon/comparison.json) · [Method and raw timings](artifacts/snapdragon/README.md)
+
+## Compare with the pretrained model
 
 With Python 3.13 and a compatible PyTorch installation, run the following from a fresh environment. The first run downloads pretrained MiniLM. The four example captions are synthetic.
 
@@ -66,12 +95,12 @@ MiniLM can help a local assistant answer questions about your files. It finds re
 | [Root notebooks](text-jepa-followup.ipynb) | Interactive experiments, including small smoke runs |
 | [tools](tools/) | Training scripts, CPU demo, evaluation, ONNX export and diagnostics |
 | [artifacts](artifacts/) | Extracted run records, plots, logs, metrics, manifests and executed notebook |
-| [reports](reports/) | 13-page PDF, HTML, Markdown and PDF layout script |
+| [reports](reports/) | 14-page PDF, HTML, Markdown and PDF layout script |
 | [docs](docs/) | Research design, original plans and README illustrations |
 | [tests](tests/) | Domain evaluation and ONNX helper tests |
 | [search-prototype](search-prototype/) | Experimental API, storage, UI and service tests |
 | [retrieval-sprint](retrieval-sprint/) | Evaluation rules, empty templates and private pilot procedure |
 
-**Scope.** Research prototype. No trained weights or customer records are bundled. The original encoder and COCO data are fetched from their upstream repositories. Check upstream terms before reuse. Keep real editor material outside Git. The app still needs end-to-end validation with the exported model and human evaluation.
+**Scope.** Research prototype. The trained encoder is included. No customer records are bundled. Retraining downloads the original encoder and COCO data. Check upstream terms before reuse. Keep real editor material outside Git. The app still needs end-to-end validation with the exported model and human evaluation.
 
 [Explore the research decisions and proposed experiments](docs/research-notes.md)

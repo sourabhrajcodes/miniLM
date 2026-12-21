@@ -1,5 +1,7 @@
 # Train and verify MiniLM
 
+For a standalone run, open [Train-MiniLM-Full-T4.ipynb](Train-MiniLM-Full-T4.ipynb) in Colab, choose a T4 GPU and run all cells. For inference without training, follow the [published model guide](models/seed-42/README.md).
+
 This is fine-tuning a pretrained text encoder. Training and the historical benchmarks used a CUDA GPU. The saved encoder can run on a CPU. The CPU benchmark notebook itself begins with GPU training.
 
 ## 1. Set up a working copy
